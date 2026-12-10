@@ -36,47 +36,47 @@ export function Step3Payment({ order, rekeningList, qrImageUrl, onNext }: Step3P
 
   return (
     <div>
-      <h3 className="text-lg font-bold text-[#47023B]">Transfer pembayaran</h3>
-      <p className="mt-1 text-sm text-[#6E3B65]">
-        Transfer tepat sesuai total tagihan agar verifikasi berjalan otomatis & lancar.
+      <h3 className="text-lg font-black text-[#161616]">Transfer pembayaran</h3>
+      <p className="mt-1 text-sm text-[#4A4A57]">
+        Transfer tepat sesuai total tagihan agar verifikasi berjalan lancar.
       </p>
 
-      <div className="mt-4 rounded-xl border border-[#EAD6E0] bg-[#FAF0F5] p-4">
+      <div className="mt-4 rounded-xl border-2 border-[#161616]/20 bg-[#FFF8EF] p-4">
         <div className="flex items-center justify-between gap-3">
-          <span className="text-sm text-[#6E3B65]">Total tagihan</span>
-          <Badge variant="outline" className="border-[#EAD6E0] bg-white text-[#47023B] text-xs font-semibold">
+          <span className="text-sm text-[#4A4A57]">Total tagihan</span>
+          <Badge variant="outline" className="border-[#161616]/25 bg-[#FFF0B3] text-[#161616] text-xs font-bold">
             Termasuk kode unik +{order.uniqueCode}
           </Badge>
         </div>
         <div className="mt-2 flex flex-wrap items-baseline justify-between gap-3">
-          <span className="text-3xl font-extrabold tracking-tight text-[#47023B]">{formatRupiah(order.totalPrice)}</span>
+          <span className="text-3xl font-black tracking-tight text-[#161616]">{formatRupiah(order.totalPrice)}</span>
           <Button
             type="button"
             variant="ghost"
             size="sm"
             onClick={() => copy(String(order.totalPrice), "Nominal transfer")}
-            className="text-[#47023B] hover:text-[#5E074F] hover:bg-white"
+            className="text-[#161616] hover:bg-[#FFF0B3]"
           >
             <Copy className="h-4 w-4" /> Salin nominal
           </Button>
         </div>
-        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 border-t border-[#EAD6E0] pt-3 text-xs text-[#6E3B65]">
+        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 border-t border-[#E6DAC6] pt-3 text-xs text-[#4A4A57]">
           <span>
-            Order ID: <code className="font-mono text-[#47023B] font-semibold">{order.orderId}</code>
+            Order ID: <code className="font-mono text-[#161616] font-bold">{order.orderId}</code>
           </span>
           <span>
-            Kode cek: <code className="font-mono font-bold text-[#47023B]">{order.code}</code>
+            Kode cek: <code className="font-mono font-bold text-[#161616]">{order.code}</code>
           </span>
         </div>
       </div>
 
       <div className="mt-6">
-        <h4 className="text-sm font-semibold text-[#47023B]">Rekening & Metode Pembayaran</h4>
+        <h4 className="text-sm font-bold text-[#161616]">Rekening &amp; Metode Pembayaran</h4>
         {qrImageUrl && (
           <QrisDisplay
             src={qrImageUrl}
-            alt="QRIS pembayaran My Velora"
-            caption="Scan QRIS My Velora untuk membayar."
+            alt="QRIS pembayaran BLOXPOP"
+            caption="Scan QRIS BLOXPOP untuk membayar."
             downloadFilename={`qris-${order.orderId}.png`}
           />
         )}
@@ -84,19 +84,19 @@ export function Step3Payment({ order, rekeningList, qrImageUrl, onNext }: Step3P
           {rekeningList.map((rek) => (
             <li
               key={`${rek.bank}-${rek.nomor}`}
-              className="flex items-center justify-between gap-3 rounded-xl border border-[#EAD6E0] bg-[#FBF7F4] p-3.5 hover:border-[#FA3890]/60 transition-colors"
+              className="flex items-center justify-between gap-3 rounded-xl border border-[#E6DAC6] bg-[#FFF8EF] p-3.5 hover:border-[#161616] transition-colors"
             >
               <div className="min-w-0">
-                <span className="text-sm font-bold text-[#47023B]">{rek.bank}</span>
-                <p className="text-xs text-[#6E3B65]">a.n. {rek.atasNama}</p>
-                <code className="mt-1 block font-mono text-sm font-semibold text-[#47023B]">{rek.nomor}</code>
+                <span className="text-sm font-bold text-[#161616]">{rek.bank}</span>
+                <p className="text-xs text-[#4A4A57]">a.n. {rek.atasNama}</p>
+                <code className="mt-1 block font-mono text-sm font-bold text-[#161616]">{rek.nomor}</code>
               </div>
               <Button
                 type="button"
                 variant="outline"
                 size="sm"
                 onClick={() => copy(rek.nomor, `Rekening ${rek.bank}`)}
-                className="border-[#EAD6E0] bg-white text-[#47023B] hover:bg-[#FAF0F5]"
+                className="border-[#D8C9B0] bg-white text-[#161616] hover:bg-[#FFF0B3]"
               >
                 {copiedBank === rek.bank ? (
                   <><Check className="h-4 w-4 text-[#00b869]" /> Tersalin</>
@@ -109,8 +109,8 @@ export function Step3Payment({ order, rekeningList, qrImageUrl, onNext }: Step3P
         </ul>
       </div>
 
-      <p className="mt-4 flex items-start gap-2.5 rounded-lg border border-[#EAD6E0] bg-[#FAF0F5] p-3 text-sm text-[#47023B]">
-        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#FA3890]" aria-hidden="true" />
+      <p className="mt-4 flex items-start gap-2.5 rounded-lg border border-[#E6DAC6] bg-[#FFF8EF] p-3 text-sm text-[#161616]">
+        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#FF3030]" aria-hidden="true" />
         Simpan screenshot struk transfer Anda untuk diunggah pada langkah berikutnya.
       </p>
 
@@ -118,7 +118,7 @@ export function Step3Payment({ order, rekeningList, qrImageUrl, onNext }: Step3P
         <Button
           type="button"
           onClick={onNext}
-          className="bg-[#47023B] hover:bg-[#5E074F] text-white font-bold shadow-xs"
+          className="bp-brutal-btn-hero rounded-2xl px-6 h-11 font-black"
         >
           Saya sudah transfer
         </Button>

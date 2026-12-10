@@ -3,50 +3,52 @@
 :root {
   --radius: 0.75rem;
 
-  /* My Velora Ivory & Deep Plum Light-First Surfaces */
-  --background: #FBF7F4;
-  --foreground: #47023B;
+  /* BLOXPOP Cream White & Primary Yellow Light-First Surfaces */
+  --background: #FFF8EF;
+  --foreground: #161616;
 
   --card: #FFFFFF;
-  --card-foreground: #47023B;
+  --card-foreground: #161616;
 
   --popover: #FFFFFF;
-  --popover-foreground: #47023B;
+  --popover-foreground: #161616;
 
-  /* Primary CTA: Deep Plum + White Text */
-  --primary: #47023B;
-  --primary-foreground: #FFFFFF;
+  /* Primary CTA: Primary Yellow + Near Black Text */
+  --primary: #FFCC00;
+  --primary-foreground: #161616;
 
-  /* Secondary Surface: Soft Blush + Deep Plum Text */
-  --secondary: #F5D5E3;
-  --secondary-foreground: #47023B;
+  /* Secondary Surface: Soft Yellow + Near Black Text */
+  --secondary: #FFE885;
+  --secondary-foreground: #161616;
 
-  --muted: #F3EAEF;
-  --muted-foreground: #6E3B65;
+  --muted: #F5ECD9;
+  --muted-foreground: #4A4A57;
 
-  /* Accent: Soft Blush surface / Deep Plum text */
-  --accent: #F5D5E3;
-  --accent-foreground: #47023B;
+  /* Accent: Warm Yellow Tint + Near Black Text */
+  --accent: #FFF0B3;
+  --accent-foreground: #161616;
 
-  --destructive: #C81E4A;
+  --destructive: #FF3030;
   --destructive-foreground: #FFFFFF;
 
   --success: #00b869;
 
-  --border: #EAD6E0;
-  --input: #E2C6D5;
-  --ring: #47023B;
+  --border: #E6DAC6;
+  --input: #D8C9B0;
+  --ring: #164BCB;
 }
 
 @theme inline {
-  /* === Brand Core Palette (My Velora) === */
-  --color-plum: #47023B;
-  --color-plum-hover: #5E074F;
-  --color-plum-muted: #6E3B65;
-  --color-pink: #FA3890;
-  --color-blush: #F5D5E3;
-  --color-blush-soft: #FAF0F5;
-  --color-ivory: #FBF7F4;
+  /* === Brand Core Palette (BLOXPOP V1.0) === */
+  --color-bp-yellow: #FFCC00;
+  --color-bp-yellow-hover: #F0BE00;
+  --color-bp-red: #FF3030;
+  --color-bp-blue: #164BCB;
+  --color-bp-charcoal: #292932;
+  --color-bp-cream: #FFF8EF;
+  --color-bp-peach: #FFD09A;
+  --color-bp-brown: #66331F;
+  --color-bp-black: #161616;
   --color-surface: #FFFFFF;
 
   /* === Semantic Theme Mapping === */
@@ -76,8 +78,8 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 
-  --font-heading: var(--font-montserrat), "Montserrat", ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-poppins), "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-lato), "Lato", Arial, sans-serif;
+  --font-body: var(--font-lato), "Lato", Arial, sans-serif;
 }
 
 @layer base {
@@ -117,45 +119,156 @@ h1, h2, h3, h4, h5, h6 {
   outline-offset: 2px;
 }
 
-/* === My Velora Signature Editorial Utilities === */
+/* === BLOXPOP Blocky Pop-Art Utilities === */
 
-.mv-heading-italic {
+.bp-heading {
   font-family: var(--font-heading);
-  font-weight: 800;
-  font-style: italic;
-  text-transform: uppercase;
+  font-weight: 900;
   letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+.bp-card {
+  background-color: #FFFFFF;
+  border: 2px solid #161616;
+  box-shadow: 4px 4px 0 #161616;
+}
+
+.bp-checker {
+  background-image:
+    linear-gradient(45deg, #FF3030 25%, transparent 25%),
+    linear-gradient(-45deg, #FF3030 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #FF3030 75%),
+    linear-gradient(-45deg, transparent 75%, #FF3030 75%);
+  background-size: 12px 12px;
+  background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+  background-color: #FFF8EF;
+}
+
+/* === Playful Neo-Brutalism × Comic Pop Art Utilities === */
+
+.bp-brutal-card {
+  background-color: #FFFFFF;
+  border: 3px solid #161616;
+  box-shadow: 5px 5px 0 #161616;
+}
+
+.bp-brutal-card-sm {
+  background-color: #FFFFFF;
+  border: 2.5px solid #161616;
+  box-shadow: 3px 3px 0 #161616;
+}
+
+.bp-brutal-btn-yellow {
+  background-color: #FFCC00;
+  color: #161616;
+  border: 2.5px solid #161616;
+  box-shadow: 0 4px 0 #161616;
+  transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+
+.bp-brutal-btn-yellow:hover {
+  background-color: #F0BE00;
+}
+
+.bp-brutal-btn-yellow:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #161616;
+}
+
+.bp-brutal-btn-hero {
+  background-color: #FFCC00;
+  color: #161616;
+  border: 3px solid #161616;
+  box-shadow: 0 5px 0 #FF3030, 0 8px 0 #161616;
+  transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+
+.bp-brutal-btn-hero:hover {
+  background-color: #F0BE00;
+  transform: translateY(1px);
+  box-shadow: 0 4px 0 #FF3030, 0 7px 0 #161616;
+}
+
+.bp-brutal-btn-hero:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #FF3030, 0 4px 0 #161616;
+}
+
+.bp-brutal-btn-red {
+  background-color: #FF3030;
+  color: #FFFFFF;
+  border: 2.5px solid #161616;
+  box-shadow: 3px 3px 0 #161616;
+  transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+
+.bp-brutal-btn-red:hover {
+  background-color: #E02424;
+}
+
+.bp-brutal-btn-red:active {
+  transform: translateY(2px);
+  box-shadow: 1px 1px 0 #161616;
+}
+
+.bp-halftone-red {
+  background-color: #FF3030;
+  background-image: radial-gradient(rgba(150, 0, 0, 0.22) 2px, transparent 2px);
+  background-size: 10px 10px;
+}
+
+.bp-halftone-yellow {
+  background-color: #FFCC00;
+  background-image: radial-gradient(rgba(180, 110, 0, 0.2) 2px, transparent 2px);
+  background-size: 10px 10px;
+}
+
+.bp-halftone-blue {
+  background-color: #164BCB;
+  background-image: radial-gradient(rgba(8, 30, 100, 0.28) 2px, transparent 2px);
+  background-size: 10px 10px;
+}
+
+.bp-comic-title {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  -webkit-text-stroke: 2px #161616;
+  paint-order: stroke fill;
+  text-shadow: 4px 4px 0 #161616;
   line-height: 1.05;
 }
 
-.mv-corner-frame {
-  position: relative;
-  background-color: #FFFFFF;
-  border: 1px solid #EAD6E0;
+.bp-ribbon-yellow {
+  background-color: #FFCC00;
+  color: #161616;
+  border: 2.5px solid #161616;
+  transform: skewX(-6deg);
+  box-shadow: 4px 4px 0 #FF3030;
 }
 
-.mv-corner-frame::before,
-.mv-corner-frame::after {
-  content: "";
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  pointer-events: none;
-  z-index: 10;
+.bp-ribbon-red {
+  background-color: #FF3030;
+  color: #FFFFFF;
+  border: 2.5px solid #161616;
+  box-shadow: 3px 3px 0 #161616;
 }
 
-.mv-corner-frame::before {
-  top: 6px;
-  left: 6px;
-  border-top: 2.5px solid #FA3890;
-  border-left: 2.5px solid #FA3890;
+.bp-paper-dots {
+  background-color: #FFF8EF;
+  background-image: radial-gradient(rgba(22, 22, 22, 0.065) 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
 }
 
-.mv-corner-frame::after {
-  right: 6px;
-  bottom: 6px;
-  border-right: 2.5px solid #FA3890;
-  border-bottom: 2.5px solid #FA3890;
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 30s linear infinite;
+  will-change: transform;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
 }
 
 /* Accordion FAQ */

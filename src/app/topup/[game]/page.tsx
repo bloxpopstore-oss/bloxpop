@@ -1,8 +1,10 @@
 import { notFound } from "next/navigation";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { GameComicBanner } from "@/components/checkout/GameComicBanner";
 import { DynamicCheckoutWizard } from "@/components/checkout/DynamicCheckoutWizard";
-import { getGameConfig, GameConfig } from "@/lib/games";
+import { BloxpopTrustBar } from "@/components/ui/ComicAccents";
+import { getGameConfig } from "@/lib/games";
 import { getConfigValue, RekeningItem } from "@/services/config";
 import { DEFAULT_REKENING, DEFAULT_ADMIN_WHATSAPP, getDefaultPackagesForGame, UniversalGamePackage } from "@/services/defaults";
 import { Metadata } from "next";
@@ -20,8 +22,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!config) return { title: "Game Tidak Ditemukan" };
 
   return {
-    title: `Top Up ${config.name} Murah & Cepat - My Velora`,
-    description: `Beli ${config.currencyName} ${config.name} resmi dan instan di My Velora. Proses cepat langsung ke akun, pembayaran via QRIS dan Transfer Bank.`,
+    title: `Top Up ${config.name} - BLOXPOP`,
+    description: `Cek pilihan paket ${config.currencyName} ${config.name} di BLOXPOP. Alur pemesanan jelas tanpa password akun, pembayaran via QRIS dan Transfer Bank.`,
   };
 }
 
@@ -62,22 +64,13 @@ export default async function TopupGamePage({ params, searchParams }: PageProps)
   );
 
   return (
-    <div className="flex min-h-screen w-full max-w-full min-w-0 flex-col overflow-x-hidden bg-background">
+    <div className="flex min-h-screen w-full max-w-full min-w-0 flex-col overflow-x-hidden bg-[#FFF8EF]">
       <Navbar />
+      <GameComicBanner gameConfig={gameConfig} />
 
-      <main className="flex-1 w-full min-w-0 max-w-full overflow-x-hidden py-5 sm:py-12">
-        <div className="mx-auto max-w-5xl px-3 sm:px-6">
-          {/* Header Banner */}
-          <div className="mb-4 sm:mb-8 text-center sm:text-left">
-            <h1 className="text-xl sm:text-4xl font-extrabold tracking-tight text-foreground font-heading">
-              Top Up {gameConfig.name}
-            </h1>
-            <p className="mt-1 text-xs sm:text-base text-muted-foreground max-w-2xl">
-              {gameConfig.tagline}. Masukkan data akun dan pilih nominal {gameConfig.currencyName} yang Anda inginkan.
-            </p>
-          </div>
-
-          {/* Checkout Wizard Form */}
+      <main className="flex-1 w-full min-w-0 max-w-full overflow-x-hidden px-3 sm:px-6 py-5 sm:py-8 pb-28 lg:pb-12">
+        <div className="mx-auto max-w-6xl">
+          {/* 5-Step Checkout Wizard */}
           <DynamicCheckoutWizard
             gameConfig={gameConfig}
             packages={packages && packages.length > 0 ? packages : defaultPackages}
@@ -86,6 +79,9 @@ export default async function TopupGamePage({ params, searchParams }: PageProps)
             initialPackageId={initialPackageId}
             adminWhatsapp={adminWhatsapp}
           />
+
+          {/* Neo-Brutalist Trust Strip */}
+          <BloxpopTrustBar className="mt-8 sm:mt-10" />
         </div>
       </main>
 

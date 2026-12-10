@@ -85,19 +85,19 @@ export function Step4UploadProof({ orderId, proofToken, onSubmitProof, onSuccess
 
   return (
     <div>
-      <h3 className="text-lg font-bold text-[#47023B]">Unggah bukti transfer</h3>
-      <p className="mt-1 text-sm text-[#6E3B65]">
+      <h3 className="text-lg font-black text-[#161616]">Unggah bukti transfer</h3>
+      <p className="mt-1 text-sm text-[#4A4A57]">
         Kirimkan screenshot struk transfer bank atau e-wallet Anda.
       </p>
 
       {error && (
-        <p className="mt-4 flex items-center gap-2 rounded-md border border-[#C81E4A]/30 bg-[#C81E4A]/10 px-3 py-2 text-sm text-[#C81E4A]" role="alert">
-          <AlertCircle className="h-4 w-4 shrink-0 text-[#C81E4A]" aria-hidden="true" />
+        <p className="mt-4 flex items-center gap-2 rounded-md border border-[#FF3030]/40 bg-[#FF3030]/10 px-3 py-2 text-sm text-[#FF3030] font-semibold" role="alert">
+          <AlertCircle className="h-4 w-4 shrink-0 text-[#FF3030]" aria-hidden="true" />
           {error}
         </p>
       )}
 
-      <label className="mt-5 flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#EAD6E0] bg-[#FBF7F4] p-8 text-center transition-colors duration-150 hover:border-[#FA3890] hover:bg-[#FAF0F5]">
+      <label className="mt-5 flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#D8C9B0] bg-[#FFF8EF] p-8 text-center transition-colors duration-150 hover:border-[#161616] hover:bg-[#FFF0B3]/50">
         <input
           type="file"
           accept="image/jpeg,image/png,image/webp"
@@ -109,19 +109,19 @@ export function Step4UploadProof({ orderId, proofToken, onSubmitProof, onSuccess
             <img
               src={preview}
               alt="Preview bukti transfer"
-              className="max-h-56 rounded-md border border-[#EAD6E0] object-contain bg-white"
+              className="max-h-56 rounded-md border border-[#E6DAC6] object-contain bg-white"
             />
-            <span className="mt-3 text-sm text-[#6E3B65]">
+            <span className="mt-3 text-sm text-[#4A4A57]">
               Klik untuk mengganti gambar
             </span>
           </>
         ) : (
           <>
-            <UploadCloud className="h-8 w-8 text-[#FA3890]" aria-hidden="true" />
-            <span className="mt-3 text-sm font-semibold text-[#47023B]">
+            <UploadCloud className="h-8 w-8 text-[#164BCB]" aria-hidden="true" />
+            <span className="mt-3 text-sm font-bold text-[#161616]">
               Klik untuk memilih screenshot bukti transfer
             </span>
-            <span className="mt-1 text-xs text-[#6E3B65]">
+            <span className="mt-1 text-xs text-[#4A4A57]">
               JPG, PNG, atau WEBP, maksimal 4MB
             </span>
           </>
@@ -133,7 +133,7 @@ export function Step4UploadProof({ orderId, proofToken, onSubmitProof, onSuccess
           type="button"
           disabled={!file || uploading}
           onClick={handleUploadAndSubmit}
-          className="bg-[#47023B] hover:bg-[#5E074F] text-white font-bold shadow-xs disabled:opacity-50"
+          className="bp-brutal-btn-hero rounded-2xl px-6 h-11 font-black disabled:opacity-50"
         >
           {uploading && <Loader2 className="h-4 w-4 animate-spin" />}
           {uploading ? "Mengirim bukti..." : "Konfirmasi pembayaran"}

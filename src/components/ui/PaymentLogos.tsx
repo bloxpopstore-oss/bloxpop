@@ -13,10 +13,10 @@ const LOGOS: Record<string, { src: string; alt: string; title: string }> = {
 };
 
 const BOX =
-  "inline-flex h-10 min-w-[64px] px-3 items-center justify-center rounded-xl border border-[#EAD6E0] bg-[#FBF7F4] transition-colors hover:border-[#FA3890]/60 hover:bg-[#FAF0F5]";
+  "inline-flex h-10 min-w-[64px] px-3 items-center justify-center rounded-xl border-2 border-[#161616]/25 bg-[#FFF8EF] transition-colors hover:border-[#161616] hover:bg-[#FFF0B3]";
 
 /**
- * Official payment badges with clean, uniform sizing.
+ * Payment method badges with clean, uniform sizing.
  */
 export function PaymentBadge({ method, className = "" }: PaymentBadgeProps) {
   const norm = method.toUpperCase().trim();
@@ -34,7 +34,7 @@ export function PaymentBadge({ method, className = "" }: PaymentBadgeProps) {
         <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#00AED6] text-xs font-black text-white">
           g
         </span>
-        <span className="text-xs font-bold text-[#47023B]">GoPay</span>
+        <span className="text-xs font-bold text-[#161616]">GoPay</span>
       </div>
     );
   }
@@ -49,7 +49,7 @@ export function PaymentBadge({ method, className = "" }: PaymentBadgeProps) {
   }
 
   return (
-    <div className={`${BOX} text-xs font-bold text-[#47023B] ${className}`} title={method}>
+    <div className={`${BOX} text-xs font-bold text-[#161616] ${className}`} title={method}>
       {method}
     </div>
   );

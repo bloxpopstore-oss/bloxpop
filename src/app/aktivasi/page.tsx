@@ -7,8 +7,8 @@ import { DEFAULT_ADMIN_WHATSAPP } from "@/services/defaults";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Aktivasi Pesanan - My Velora",
-  description: "Cek dan aktivasi nomor pesanan yang diberikan admin My Velora.",
+  title: "Aktivasi Pesanan - BLOXPOP",
+  description: "Cek dan aktivasi nomor pesanan yang diberikan admin BLOXPOP.",
 };
 
 export default async function AktivasiPage() {

@@ -2,6 +2,7 @@
 
 import { useMemo } from "react";
 import { Star, CheckCircle } from "lucide-react";
+import { ComicSparks } from "@/components/ui/ComicAccents";
 
 export interface Testimonial {
   name: string;
@@ -15,34 +16,34 @@ function TestimonialCard({ item }: { item: Testimonial }) {
   const isUsername = item.name.includes("_") || item.name.includes(".");
 
   return (
-    <div className="w-[260px] sm:w-[340px] shrink-0 rounded-2xl border border-[#EAD6E0] bg-white p-4 sm:p-5 shadow-xs transition-all duration-300 hover:border-[#FA3890]/60 flex flex-col justify-between select-none">
+    <div className="w-[260px] sm:w-[340px] shrink-0 rounded-2xl bp-brutal-card-sm p-4 sm:p-5 transition-all duration-200 hover:border-[#164BCB] flex flex-col justify-between select-none">
       <div>
         {/* Rating + Time */}
         <div className="flex items-center justify-between gap-2 mb-2.5">
-          <div className="flex items-center gap-0.5 text-amber-500">
+          <div className="flex items-center gap-0.5 text-[#FFCC00]">
             {Array.from({ length: 5 }, (_, i) => (
               <Star key={i} className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
             ))}
           </div>
           {item.time && (
-            <span className="text-[11px] font-medium text-[#6E3B65]">
+            <span className="text-[11px] font-bold text-[#4A4A57]">
               {item.time}
             </span>
           )}
         </div>
 
         {/* Quote */}
-        <blockquote className="text-xs sm:text-sm text-[#47023B] leading-relaxed italic line-clamp-3">
+        <blockquote className="text-xs sm:text-sm text-[#161616] leading-relaxed italic line-clamp-3 font-medium">
           “{item.quote}”
         </blockquote>
       </div>
 
       {/* Author Info */}
-      <div className="mt-3.5 pt-3 border-t border-[#EAD6E0] flex items-center justify-between gap-2">
+      <div className="mt-3.5 pt-3 border-t-2 border-[#161616]/15 flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5 truncate">
-          <CheckCircle className="h-3.5 w-3.5 text-[#FA3890] shrink-0" />
+          <CheckCircle className="h-3.5 w-3.5 text-[#164BCB] shrink-0" />
           <span
-            className={`text-xs font-bold truncate text-[#47023B] ${
+            className={`text-xs font-black truncate text-[#161616] ${
               isUsername ? "font-mono tracking-tight" : ""
             }`}
           >
@@ -52,7 +53,7 @@ function TestimonialCard({ item }: { item: Testimonial }) {
 
         {/* Game Tag */}
         {item.game && (
-          <span className="shrink-0 text-[10px] font-semibold text-[#47023B] rounded-md bg-[#FAF0F5] px-2 py-0.5 border border-[#EAD6E0]">
+          <span className="shrink-0 text-[10px] font-black text-[#161616] rounded-full bg-[#FFCC00] px-2.5 py-0.5 border border-[#161616]">
             {item.game}
           </span>
         )}
@@ -77,33 +78,41 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
 
   // Duplicate arrays to achieve seamless infinite looping
   const marqueeRow1 = [...row1, ...row1];
-  const marqueeRow2 = [...row2, ...row2];
+  const marqueeRow2 = row2.length > 0 ? [...row2, ...row2] : [];
 
   return (
     <section
-      className="w-full max-w-full min-w-0 overflow-hidden border-t border-[#EAD6E0] py-12 sm:py-20 bg-[#FBF7F4]"
+      className="w-full max-w-full min-w-0 overflow-hidden border-t-[3px] border-[#161616] py-12 sm:py-20 bg-[#FFF8EF]"
       aria-label="Ulasan pelanggan"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 mb-8 text-center sm:text-left">
-        <div className="text-xs font-bold uppercase tracking-wider text-[#6E3B65]">
-          <span>Bukti Sosial Komunitas</span>
+        <div className="inline-flex items-center gap-2 mb-3">
+          <span className="bp-ribbon-red rounded-full px-3.5 py-1 text-[11px] font-black uppercase tracking-wider">
+            Komunitas BLOXPOP
+          </span>
+          <ComicSparks className="h-5 w-5" />
         </div>
-        <h2 className="mt-1.5 text-2xl sm:text-3xl lg:text-4xl text-[#47023B] mv-heading-italic">
-          Ulasan Asli Pembeli
-        </h2>
-        <p className="mt-1.5 text-xs sm:text-sm text-[#6E3B65] max-w-xl">
-          Pengalaman nyata pelanggan My Velora saat top up Robux, Diamond, UC & FC Points.
+        <div className="flex items-center justify-center sm:justify-start gap-2.5">
+          <div className="bp-ribbon-yellow inline-block rounded-xl px-4 py-1.5">
+            <h2 className="text-xl sm:text-3xl text-[#161616] font-black tracking-tight skew-x-[6deg]">
+              Cerita Pembeli BLOXPOP
+            </h2>
+          </div>
+          <ComicSparks className="hidden sm:block" />
+        </div>
+        <p className="mt-3 text-xs sm:text-sm font-medium text-[#4A4A57] max-w-xl mx-auto sm:mx-0">
+          Ulasan pelanggan yang dibagikan di BLOXPOP.
         </p>
       </div>
 
       {/* Marquee Container strictly isolated with overflow-hidden and min-w-0 */}
       <div className="relative w-full max-w-full min-w-0 overflow-hidden space-y-4">
         {/* Left & Right Gradient Shadows */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-28 bg-gradient-to-r from-[#FBF7F4] to-transparent z-10" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-28 bg-gradient-to-l from-[#FBF7F4] to-transparent z-10" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-28 bg-gradient-to-r from-[#FFF8EF] to-transparent z-10" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-28 bg-gradient-to-l from-[#FFF8EF] to-transparent z-10" />
 
         {/* Row 1: Leftward Infinite Marquee */}
-        <div className="w-full max-w-full min-w-0 overflow-hidden">
+        <div className="w-full max-w-full min-w-0 overflow-hidden py-1">
           <div className="animate-marquee-left flex gap-3.5 sm:gap-4 px-2">
             {marqueeRow1.map((item, idx) => (
               <TestimonialCard key={`r1-${idx}`} item={item} />
@@ -112,13 +121,15 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
         </div>
 
         {/* Row 2: Rightward Infinite Marquee */}
-        <div className="w-full max-w-full min-w-0 overflow-hidden">
-          <div className="animate-marquee-right flex gap-3.5 sm:gap-4 px-2">
-            {marqueeRow2.map((item, idx) => (
-              <TestimonialCard key={`r2-${idx}`} item={item} />
-            ))}
+        {marqueeRow2.length > 0 && (
+          <div className="w-full max-w-full min-w-0 overflow-hidden py-1">
+            <div className="animate-marquee-right flex gap-3.5 sm:gap-4 px-2">
+              {marqueeRow2.map((item, idx) => (
+                <TestimonialCard key={`r2-${idx}`} item={item} />
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </section>
   );

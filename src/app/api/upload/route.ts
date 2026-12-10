@@ -49,7 +49,7 @@ async function sendProofToTelegram(file: File, order: typeof orders.$inferSelect
       : `<tg-spoiler>${esc(order.orderId)}</tg-spoiler>`;
 
   const caption = [
-    "✨ <b>ORDER MASUK — MY VELORA</b>",
+    "⚡ <b>ORDER MASUK — BLOXPOP</b>",
     "━━━━━━━━━━━━━━━━━━",
     `🎮 <b>Game:</b> <b>${esc(gameName)}</b>`,
     `🎯 <b>Item:</b> <b>${esc(itemDetail)}</b>`,

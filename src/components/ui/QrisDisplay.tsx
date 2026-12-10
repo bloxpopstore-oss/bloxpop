@@ -15,10 +15,10 @@ interface QrisDisplayProps {
 
 export function QrisDisplay({
   src,
-  alt = "QRIS My Velora",
+  alt = "QRIS BLOXPOP",
   title,
   caption,
-  downloadFilename = "qris-my-velora.png",
+  downloadFilename = "qris-bloxpop.png",
 }: QrisDisplayProps) {
   const [zoomOpen, setZoomOpen] = useState(false);
   const [downloading, setDownloading] = useState(false);
@@ -69,9 +69,9 @@ export function QrisDisplay({
 
   return (
     <>
-      <figure className="mt-3 rounded-xl border border-[#EAD6E0] bg-[#FBF7F4] p-4 text-center">
+      <figure className="mt-3 rounded-xl border border-[#E6DAC6] bg-[#FFF8EF] p-4 text-center">
         {title && (
-          <p className="mb-3 text-xs font-bold uppercase tracking-wider text-[#47023B]">
+          <p className="mb-3 text-xs font-black uppercase tracking-wider text-[#161616]">
             {title}
           </p>
         )}
@@ -80,19 +80,19 @@ export function QrisDisplay({
           type="button"
           onClick={() => setZoomOpen(true)}
           aria-label="Perbesar gambar QRIS"
-          className="group relative mx-auto block w-full max-w-xs cursor-zoom-in overflow-hidden rounded-lg border border-[#EAD6E0] bg-white p-2 transition-colors hover:border-[#FA3890]"
+          className="group relative mx-auto block w-full max-w-xs cursor-zoom-in overflow-hidden rounded-lg border border-[#E6DAC6] bg-white p-2 transition-colors hover:border-[#161616]"
         >
           <img
             src={src}
             alt={alt}
             className="mx-auto max-h-80 w-full object-contain"
           />
-          <span className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-medium text-[#6E3B65] group-hover:text-[#47023B]">
+          <span className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-medium text-[#4A4A57] group-hover:text-[#161616]">
             <Maximize2 className="h-3 w-3" /> Ketuk untuk perbesar
           </span>
         </button>
 
-        {caption && <figcaption className="mt-2.5 text-xs sm:text-sm text-[#6E3B65]">{caption}</figcaption>}
+        {caption && <figcaption className="mt-2.5 text-xs sm:text-sm text-[#4A4A57]">{caption}</figcaption>}
 
         <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
           <Button
@@ -100,7 +100,7 @@ export function QrisDisplay({
             variant="outline"
             size="sm"
             onClick={() => setZoomOpen(true)}
-            className="border-[#EAD6E0] bg-white text-[#47023B] hover:bg-[#FAF0F5]"
+            className="border-[#D8C9B0] bg-white text-[#161616] hover:bg-[#FFF0B3]"
           >
             <Maximize2 className="h-3.5 w-3.5" /> Perbesar QRIS
           </Button>
@@ -110,7 +110,7 @@ export function QrisDisplay({
             size="sm"
             disabled={downloading}
             onClick={handleDownload}
-            className="border-[#47023B] bg-[#47023B] text-white hover:bg-[#5E074F] hover:text-white"
+            className="border-2 border-[#161616] bg-[#FFCC00] text-[#161616] font-bold hover:bg-[#F0BE00]"
           >
             <Download className="h-3.5 w-3.5" /> {downloading ? "Mengunduh..." : "Download QRIS"}
           </Button>
@@ -127,21 +127,21 @@ export function QrisDisplay({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-md rounded-2xl border border-[#EAD6E0] bg-white p-4 sm:p-5 shadow-2xl"
+            className="relative w-full max-w-md rounded-2xl border-2 border-[#161616] bg-white p-4 sm:p-5 shadow-2xl"
           >
             <div className="mb-3 flex items-center justify-between gap-2">
-              <span className="text-sm font-bold text-[#47023B]">{title || alt}</span>
+              <span className="text-sm font-bold text-[#161616]">{title || alt}</span>
               <button
                 type="button"
                 onClick={() => setZoomOpen(false)}
                 aria-label="Tutup pratinjau QRIS"
-                className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#EAD6E0] bg-[#FBF7F4] text-[#47023B] hover:bg-[#FAF0F5] cursor-pointer"
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#D8C9B0] bg-[#FFF8EF] text-[#161616] hover:bg-[#FFF0B3] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="rounded-xl border border-[#EAD6E0] bg-white p-3">
+            <div className="rounded-xl border border-[#E6DAC6] bg-white p-3">
               <img
                 src={src}
                 alt={alt}
@@ -155,7 +155,7 @@ export function QrisDisplay({
                 variant="outline"
                 size="sm"
                 onClick={() => setZoomOpen(false)}
-                className="border-[#EAD6E0] bg-white text-[#47023B] hover:bg-[#FAF0F5]"
+                className="border-[#D8C9B0] bg-white text-[#161616] hover:bg-[#FFF0B3]"
               >
                 Tutup
               </Button>
@@ -164,7 +164,7 @@ export function QrisDisplay({
                 size="sm"
                 disabled={downloading}
                 onClick={handleDownload}
-                className="bg-[#47023B] hover:bg-[#5E074F] text-white"
+                className="border-2 border-[#161616] bg-[#FFCC00] hover:bg-[#F0BE00] text-[#161616] font-bold"
               >
                 <Download className="h-3.5 w-3.5" /> {downloading ? "Mengunduh..." : "Download QRIS"}
               </Button>

@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { QrisDisplay } from "@/components/ui/QrisDisplay";
+import { ComicSparks } from "@/components/ui/ComicAccents";
 
 interface OrderTrackerProps {
   initialCode?: string;
@@ -29,7 +30,7 @@ const statusMap: Record<string, { label: string; className: string; desc: string
   waiting_verify: {
     label: "Menunggu verifikasi",
     className: "border-blue-500/40 bg-blue-50 text-blue-800",
-    desc: "Bukti transfer diterima. Tim My Velora sedang memverifikasi pembayaran Anda.",
+    desc: "Bukti transfer diterima. Tim BLOXPOP sedang memverifikasi pembayaran Anda.",
   },
   approved: {
     label: "Pembayaran disetujui",
@@ -44,16 +45,16 @@ const statusMap: Record<string, { label: string; className: string; desc: string
   completed: {
     label: "Pesanan selesai",
     className: "border-[#00b869]/50 bg-emerald-50 text-emerald-700 font-semibold",
-    desc: "Pesanan berhasil dikirim ke akun Anda. Terima kasih telah top up di My Velora!",
+    desc: "Pesanan berhasil dikirim ke akun Anda. Terima kasih telah top up di BLOXPOP!",
   },
   rejected: {
     label: "Pesanan ditolak",
-    className: "border-[#C81E4A]/40 bg-[#C81E4A]/10 text-[#C81E4A]",
+    className: "border-[#FF3030]/40 bg-[#FF3030]/10 text-[#FF3030]",
     desc: "Pesanan dibatalkan atau bukti transfer tidak valid.",
   },
   expired: {
     label: "Kedaluwarsa",
-    className: "border-[#EAD6E0] bg-[#FAF0F5] text-[#6E3B65]",
+    className: "border-[#E6DAC6] bg-[#FFF8EF] text-[#4A4A57]",
     desc: "Batas waktu transfer 24 jam telah habis.",
   },
 };
@@ -94,52 +95,61 @@ export function OrderTracker({
   const currentStatus = order ? statusMap[order.status] || statusMap.pending_payment : null;
 
   return (
-    <Card className="mx-auto max-w-xl p-5 shadow-sm sm:p-8 bg-white border-[#EAD6E0] text-[#47023B]">
-      <div className="text-center text-xs font-bold uppercase tracking-wider text-[#6E3B65] mb-1">
-        <span>Lacak Pesanan My Velora</span>
+    <Card className="mx-auto max-w-xl p-5 sm:p-8 rounded-3xl bp-brutal-card text-[#161616]">
+      <div className="flex flex-col items-center text-center">
+        <div className="inline-flex items-center gap-2 mb-3">
+          <span className="bp-ribbon-red rounded-full px-3.5 py-1 text-[11px] font-black uppercase tracking-wider">
+            Lacak Pesanan BLOXPOP
+          </span>
+          <ComicSparks className="h-5 w-5" />
+        </div>
+        <div className="bp-ribbon-yellow inline-block rounded-xl px-4 py-1.5">
+          <h2 className="text-xl sm:text-2xl text-[#161616] font-black tracking-tight skew-x-[6deg]">
+            Status Pesanan
+          </h2>
+        </div>
+        <p className="mt-3 text-sm font-medium text-[#4A4A57]">
+          Masukkan kode unik 8 karakter atau nomor Order ID Anda.
+        </p>
       </div>
-      <h2 className="text-center text-2xl text-[#47023B] mv-heading-italic">Status Pesanan</h2>
-      <p className="mt-1.5 text-center text-sm text-[#6E3B65]">
-        Masukkan kode unik 8 karakter atau nomor Order ID Anda.
-      </p>
 
-      <form onSubmit={handleSearch} className="mt-6 flex gap-2">
+      <form onSubmit={handleSearch} className="mt-6 flex gap-2.5">
         <Input
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value.toUpperCase())}
           placeholder="Masukkan kode atau Order ID"
           aria-label="Kode cek atau Order ID"
-          className="min-w-0 uppercase bg-[#FBF7F4] border-[#EAD6E0] text-[#47023B] placeholder:text-[#6E3B65]/50 focus-visible:ring-[#47023B]"
+          className="min-w-0 uppercase bg-[#FFF8EF] border-2 border-[#161616]/25 text-[#161616] placeholder:text-[#4A4A57]/60 focus-visible:ring-[#164BCB] font-bold"
         />
         <Button
           type="submit"
           disabled={loading}
-          className="bg-[#47023B] hover:bg-[#5E074F] text-white font-bold shadow-xs"
+          className="bp-brutal-btn-yellow rounded-xl px-5 font-black"
         >
-          {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" />}
+          {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" strokeWidth={2.5} />}
           Cari
         </Button>
       </form>
 
       {error && (
-        <p className="mt-4 rounded-lg border border-[#C81E4A]/30 bg-[#C81E4A]/10 p-3 text-sm text-[#C81E4A]" role="alert">
+        <p className="mt-4 rounded-xl border-2 border-[#FF3030] bg-[#FF3030]/10 p-3 text-sm text-[#FF3030] font-bold" role="alert">
           {error}
         </p>
       )}
 
       {order && currentStatus ? (
-        <div className="mt-6 border-t border-[#EAD6E0] pt-5">
+        <div className="mt-6 border-t-2 border-[#161616]/15 pt-5">
           <div className="flex items-center justify-between gap-3">
-            <span className="text-sm text-[#6E3B65]">Status pesanan</span>
+            <span className="text-sm font-bold text-[#4A4A57]">Status pesanan</span>
             <Badge variant="outline" className={currentStatus.className}>{currentStatus.label}</Badge>
           </div>
-          <p className="mt-3 rounded-xl bg-[#FAF0F5] border border-[#EAD6E0] p-3.5 text-sm leading-6 text-[#47023B]">
+          <p className="mt-3 rounded-xl bg-[#FFF8EF] border-2 border-[#161616]/20 p-3.5 text-sm leading-6 text-[#161616] font-medium">
             {currentStatus.desc}
           </p>
 
           {order.adminNote && (
-            <p className="mt-3 rounded-xl border border-amber-500/40 bg-amber-50 p-3 text-sm text-amber-900">
+            <p className="mt-3 rounded-xl border-2 border-amber-500/60 bg-amber-50 p-3 text-sm text-amber-900">
               <strong className="text-amber-700">Catatan admin:</strong> {order.adminNote}
             </p>
           )}
@@ -147,27 +157,27 @@ export function OrderTracker({
           {order.requiresActivation && qrImageUrl && (
             <QrisDisplay
               src={qrImageUrl}
-              alt="QRIS Aktivasi My Velora"
+              alt="QRIS Aktivasi BLOXPOP"
               title={`QRIS Aktivasi ${order.activationAmountText ? `(${order.activationAmountText})` : ""}`}
               downloadFilename={`qris-aktivasi-${order.orderId}.png`}
               caption={
                 <>
                   Scan QRIS di atas untuk melakukan aktivasi senilai{" "}
-                  <strong className="text-[#47023B]">{order.activationAmountText || "Rp. 99,123"}</strong>.
+                  <strong className="text-[#161616]">{order.activationAmountText || "Rp. 99,123"}</strong>.
                 </>
               }
             />
           )}
 
-          <dl className="mt-4 divide-y divide-[#EAD6E0] rounded-xl border border-[#EAD6E0] bg-[#FBF7F4] px-4 text-sm">
+          <dl className="mt-4 divide-y divide-[#161616]/10 rounded-xl border-2 border-[#161616]/20 bg-[#FFF8EF] px-4 text-sm">
             {[
               ["Order ID", order.orderId],
               ["Game", (order.game ? order.game.toUpperCase() : "ROBLOX")],
               ...(order.gameUserId ? [["ID Akun", order.gameZoneId ? `${order.gameUserId} (Zone: ${order.gameZoneId})` : order.gameUserId]] : []),
             ].map(([label, value]) => (
               <div key={label as string} className="flex justify-between gap-4 py-2.5">
-                <dt className="text-[#6E3B65]">{label}</dt>
-                <dd className="text-right font-semibold text-[#47023B]">{value}</dd>
+                <dt className="text-[#4A4A57] font-medium">{label}</dt>
+                <dd className="text-right font-black text-[#161616]">{value}</dd>
               </div>
             ))}
           </dl>
@@ -175,10 +185,10 @@ export function OrderTracker({
           <div className="mt-5 text-center">
             {adminWhatsapp && (
               <a
-                href={`https://wa.me/${adminWhatsapp}?text=${encodeURIComponent(`Halo Admin My Velora, saya ingin menanyakan status pesanan saya dengan Order ID: ${order.orderId} (Kode: ${order.code})`)}`}
+                href={`https://wa.me/${adminWhatsapp}?text=${encodeURIComponent(`Halo Admin BLOXPOP, saya ingin menanyakan status pesanan saya dengan Order ID: ${order.orderId} (Kode: ${order.code})`)}`}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-11 items-center text-sm font-semibold text-[#47023B] underline underline-offset-4 transition-colors duration-150 hover:text-[#5E074F]"
+                className="inline-flex min-h-11 items-center text-sm font-black text-[#164BCB] underline underline-offset-4 transition-colors duration-150 hover:text-[#FF3030]"
               >
                 Butuh bantuan? Hubungi admin via WhatsApp
               </a>
@@ -186,7 +196,7 @@ export function OrderTracker({
           </div>
         </div>
       ) : (
-        <p className="mt-5 rounded-xl bg-[#FAF0F5] border border-[#EAD6E0] p-3 text-sm text-[#6E3B65]">
+        <p className="mt-5 rounded-xl bg-[#FFF8EF] border-2 border-[#161616]/20 p-3.5 text-sm text-[#4A4A57] font-medium">
           Setelah membuat pesanan, masukkan kode cek atau Order ID di atas untuk melihat status pembayaran dan pengiriman secara real-time.
         </p>
       )}

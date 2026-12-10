@@ -1,34 +1,38 @@
 import type { Metadata, Viewport } from "next";
-import { Montserrat, Poppins } from "next/font/google";
+import { Lato } from "next/font/google";
 import { Toaster } from "sonner";
 import { getConfigValue } from "@/services/config";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import "./globals.css";
 
-const montserrat = Montserrat({
+const lato = Lato({
   subsets: ["latin"],
-  variable: "--font-montserrat",
-  display: "swap",
-});
-
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-body",
+  weight: ["400", "700", "900"],
+  variable: "--font-lato",
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#47023B",
+  themeColor: "#FFCC00",
   width: "device-width",
   initialScale: 1,
 };
 
 export const metadata: Metadata = {
-  title: "My Velora - Topup Robux & Game Cepat, Aman & Terpercaya",
+  title: "BLOXPOP — Top Up. Pop Off! | Top Up Robux & Game",
   description:
-    "Beli Robux Roblox dan voucher game favorit via Group Payout & Game Pass langsung ke akun. Proses instan 5-30 menit, harga termurah, aman dan terpercaya.",
-  keywords: ["my velora", "myvelora", "robux murah", "topup robux", "beli robux", "roblox indonesia", "top up game"],
+    "Siap lanjut main? Cek pilihan top up Robux, Mobile Legends, Free Fire, PUBG Mobile, dan FC Mobile di BLOXPOP. Alur jelas, tanpa password akun, dan mudah dilacak.",
+  keywords: [
+    "bloxpop",
+    "top up robux",
+    "beli robux",
+    "roblox indonesia",
+    "top up game",
+    "mobile legends",
+    "free fire",
+    "pubg mobile",
+    "fc mobile",
+  ],
   manifest: "/site.webmanifest",
   icons: {
     icon: [
@@ -53,8 +57,8 @@ export default async function RootLayout({
   const adminWhatsapp = await getConfigValue<string>("admin_whatsapp", "");
 
   return (
-    <html lang="id" className={`${montserrat.variable} ${poppins.variable}`}>
-      <body className="min-h-screen w-full max-w-full min-w-0 overflow-x-hidden bg-background text-foreground antialiased selection:bg-[#FA3890]/20 selection:text-[#47023B]">
+    <html lang="id" className={lato.variable}>
+      <body className="min-h-screen w-full max-w-full min-w-0 overflow-x-hidden bg-background text-foreground antialiased selection:bg-[#FFCC00] selection:text-[#161616]">
         {children}
         <FloatingWhatsApp whatsapp={adminWhatsapp} />
         <Toaster position="top-right" richColors closeButton />

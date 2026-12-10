@@ -1,149 +1,83 @@
-# Brand Handoff — My Velora (`mv`)
+# Brand Handoff — BLOXPOP (`V1.0`)
 
-Dokumen ini menjadi panduan resmi identitas visual, arsitektur UI, aturan copywriting, serta checklist replikasi untuk **My Velora** (platform top up game direct seller: **Roblox**, **Mobile Legends: Bang Bang**, **Free Fire**, **PUBG Mobile**, dan **EA SPORTS FC™ Mobile**), yang selaras dengan sistem desain **Myvelora Store**.
+Dokumen ini merangkum implementasi identitas visual, arsitektur UI, aturan copywriting, serta checklist peluncuran untuk **BLOXPOP** berdasarkan panduan resmi [BLOXPOP_Brand_Handoff_V1.0.pdf](file:///d:/project%20web/bloxpop/BLOXPOP_Brand_Handoff_V1.0.pdf) (03 Desember 2026).
 
 ---
 
 ## 1. Ringkasan Brand (Brand Identity Overview)
 
-- **Nama Brand:** My Velora (`mv`)
-- **Domain Produksi:** `https://www.myvelorastore1.com`
-- **Posisi Produk:** Layanan top up game direct seller yang cepat, aman tanpa password akun, dan terhubung langsung dengan CS Admin via WhatsApp & notifikasi Telegram.
-- **Arah Estetika:** *Editorial Minimalist, Light Mode First*
-  - Kanvas publik dominan hangat & bersih (**Ivory** `#FBF7F4` + **White** `#FFFFFF`).
-  - Jangkar identitas brand menggunakan **Deep Plum** (`#47023B`) pada header, footer, tombol utama, dan tipografi inti.
-  - Aksen **Accent Pink** (`#FA3890`) dipakai secara terkendali untuk highlight, siku sudut geometris, dan tombol CTA di atas permukaan Deep Plum.
-- **Prinsip Visual Inti:**
-  - Bersih, rapi, dan *mobile-first* tanpa ornamen berlebihan.
-  - **Tanpa emotikon/ikon blink-sparkle bertebaran** di judul section, pill, atau kartu katalog (sparkle hanya ada pada aset logo resmi `mv`).
+- **Nama Brand:** BLOXPOP / Bloxpop
+- **Tagline (Proposed V1.0):** `TOP UP. POP OFF!`
+- **Posisi Produk:** Brand top up game **Roblox-first** yang ceria, ekspresif, ramah, sedikit jahil, dan meme-friendly. Kategori game yang tersedia: **Roblox (Fokus Utama)**, **Mobile Legends: Bang Bang**, **Free Fire**, **PUBG Mobile**, dan **FC Mobile**.
+- **Arah Estetika:** *Game-like, Blocky, Pop Art* — kanvas hangat **Cream White (`#FFF8EF`)** dengan jangkar **Primary Yellow (`#FFCC00`)**, outline **Near Black (`#161616`)**, aksen **Primary Red (`#FF3030`)**, **Primary Blue (`#164BCB`)**, dan permukaan gelap **Charcoal (`#292932`)**.
+- **Larangan Estetika:** Tidak menggunakan nuansa dark neon esports atau render humanoid realistis.
 
 ---
 
-## 2. Logo Resmi (`mv`), Favicon & Aturan Pemakaian
+## 2. Logo Resmi, Maskot & Aset di Repository
 
-### Daftar Aset di Repository
-- **Logo Brand:**
-  - `public/brand/myvelora-logo.png` — Monogram resmi `mv` transparan (untuk header, footer, dan login admin)
-  - `public/brand/myvelora-logo-full.jpg` — Aset logo penuh
+Seluruh aset diekstrak langsung dari artwork asli di `BLOXPOP_Brand_Handoff_V1.0.pdf`:
+
+- **Logo & Maskot (`public/brand/`):**
+  - `public/brand/bloxpop-wordmark.png` — Primary Wordmark (`BLOX` putih, `POP` kuning, outline hitam tebal, red star/comic burst di belakang `BLOX`, transparan 960×325).
+  - `public/brand/bloxpop-mascot.png` — Hero 2D Mascot low-poly/blocky di atas latar Cream hangat `#FCEBD5` (900×900).
+  - `public/brand/bloxpop-avatar.png` — Social Avatar 1:1 (kepala maskot + wordmark di atas latar kuning, 512×512).
 - **Favicon & Web App Manifest:**
   - `public/favicon.ico`, `public/favicon-16x16.png`, `public/favicon-32x32.png`
   - `public/apple-touch-icon.png` (`180x180`)
   - `public/android-chrome-192x192.png`, `public/android-chrome-512x512.png`
-  - `public/site.webmanifest` (`name: "My Velora"`, `theme_color: "#47023B"`, `background_color: "#47023B"`)
+  - `public/site.webmanifest` (`name: "BLOXPOP"`, `theme_color: "#FFCC00"`, `background_color: "#FFF8EF"`)
   - `src/app/favicon.ico`, `src/app/icon.png`, `src/app/apple-icon.png`
-- **Komponen React:** `src/components/ui/MyVeloraLogo.tsx`
+- **Komponen React:** `src/components/ui/BloxpopLogo.tsx` (`variant="wordmark" | "avatar"`).
 
 ### Aturan Pemakaian Logo
-1. **Bentuk Resmi:** Monogram huruf kecil `mv` putih (`#FFFFFF`) berbentuk *rounded italic* dengan satu sparkle `#FA3890` di ujung kanan atas huruf `v`.
-2. **Permukaan Gelap (`surface="dark"`, misal `Navbar` & `Footer` berlatar `#47023B`):**
-   - Tampilkan **hanya logo `mv`** langsung di atas latar `#47023B` — **tanpa** teks tambahan `"MY VELORA"` di sampingnya dan tanpa kotak/border tambahan.
-3. **Permukaan Terang (`surface="light"`, misal halaman `/admin/login`):**
-   - Bungkus logo `mv` di dalam container/badge membulat berlatar **Deep Plum (`#47023B`)** (`rounded-xl bg-[#47023B] px-3 py-1.5`) agar tetap kontras.
-4. **Larangan:**
-   - Dilarang meregangkan (*stretch*), memutar (*rotate*), mengubah warna monogram/sparkle, atau menambahkan drop shadow/glow neon di sekitar logo.
-   - Dilarang menduplikasi ikon sparkle dari logo untuk dekorasi section header.
+1. Gunakan artwork asli (`bloxpop-wordmark.png`, `bloxpop-avatar.png`, `bloxpop-mascot.png`).
+2. Dilarang meregangkan (*stretch*), menambah efek 3D, memotong red burst di belakang `BLOX`, mengubah warna, mengganti huruf, atau mengetik ulang wordmark menggunakan font Lato.
+3. Jaga *clear space* di sekeliling logo dan tempatkan hanya pada latar yang terbaca jelas (misalnya Charcoal `#292932`).
 
 ---
 
 ## 3. Palet Warna & Aturan Kontras (`src/app/globals.css`)
 
-| Token / CSS Variable | HEX | Peran | Penggunaan yang Diizinkan |
+| Token / CSS Variable | HEX | Peran | Penggunaan |
 | :--- | :--- | :--- | :--- |
-| **Deep Plum** (`--color-plum`, `--primary`) | `#47023B` | Brand Anchor & Teks Utama | Latar `Navbar`, `Footer`, `AdminHeader`, tombol CTA utama, dan teks heading/isi di atas Ivory/White. |
-| **Plum Hover** (`--color-plum-hover`) | `#5E074F` | Hover State | Hover tombol CTA `#47023B` dan border header/footer gelap. |
-| **Plum Muted** (`--color-plum-muted`, `--muted-foreground`) | `#6E3B65` | Teks Sekunder | Subjudul, label helper, deskripsi langkah, dan metadata pendukung. |
-| **Accent Pink** (`--color-pink`) | `#FA3890` | Highlight & Aksen | Sparkle logo resmi, tombol utama di atas `#47023B` (misal CTA Navbar), progress bar, siku sudut `.mv-corner-frame`, dan border hover aksen. |
-| **Soft Blush** (`--color-blush`, `--secondary`) | `#F5D5E3` | Surface Sekunder | Pill/badge lembut, hover tint, dan highlight komponen sekunder. |
-| **Blush Soft** (`--color-blush-soft`) | `#FAF0F5` | Tint Kartu & Callout | Latar callout panduan/konfirmasi, ikon container, FAQ section tint, dan summary box. |
-| **Ivory** (`--color-ivory`, `--background`) | `#FBF7F4` | Page Background | Latar kanvas utama seluruh halaman publik dan admin. |
-| **White** (`--color-surface`, `--card`) | `#FFFFFF` | Card & Input Surface | Kartu konten, form checkout, kartu testimoni, dan teks kontras tinggi di atas `#47023B`. |
-| **Border** (`--border`) | `#EAD6E0` | Garis Pemisah | Border halus kartu, divider mobile, dan bingkai input. |
-| **Input** (`--input`) | `#E2C6D5` | Border Input | Garis batas field form default. |
-| **Destructive** (`--destructive`) | `#C81E4A` | Error & Peringatan Kritis | Pesan error validasi dan aksi destruktif. |
-| **Success** (`--success`) | `#00b869` | Indikator Terverifikasi | Status sukses/terverifikasi (dipadukan dengan surface `bg-emerald-50` & teks `text-emerald-700`/`900`). |
+| **Primary Yellow** (`--color-bp-yellow`, `--primary`) | `#FFCC00` | Hero, CTA, Playful Bg | Tombol CTA utama, badge aktif, highlight kartu Roblox, aksen ikon. |
+| **Primary Red** (`--color-bp-red`, `--destructive`) | `#FF3030` | Burst, Aksen, Checker | Progress bar, strip checker `.bp-checker`, badge `ROBLOX-FIRST`, error alert. |
+| **Primary Blue** (`--color-bp-blue`, `--ring`) | `#164BCB` | Secondary Accent & Ring | Eyebrow section, link interaksi, ikon penyeimbang, fokus ring input. |
+| **Charcoal** (`--color-bp-charcoal`) | `#292932` | Header & Footer Surface | Latar `Navbar`, `Footer`, `AdminHeader`, dan latar kartu katalog game. |
+| **Cream White** (`--color-bp-cream`, `--background`) | `#FFF8EF` | Page Background | Kanvas utama seluruh halaman publik dan admin. |
+| **Skin / Peach** (`--color-bp-peach`) | `#FFD09A` | Mascot Skin | Warna kulit karakter maskot BLOXPOP. |
+| **Hair Brown** (`--color-bp-brown`) | `#66331F` | Hair Accent | Warna rambut faceted maskot BLOXPOP. |
+| **Near Black** (`--color-bp-black`, `--foreground`) | `#161616` | Outline & Text | Teks utama, teks di atas `#FFCC00`, border kartu blocky, bayangan tegas. |
 
 ### Aturan Kontras Wajib
-- **Di atas Ivory (`#FBF7F4`) / White (`#FFFFFF`):** Gunakan **Deep Plum (`#47023B`)** untuk heading & teks utama, serta **Plum Muted (`#6E3B65`)** untuk teks sekunder.
-- **Di atas Deep Plum (`#47023B`):** Gunakan **White (`#FFFFFF`)** untuk teks navigasi/isi dan **Accent Pink (`#FA3890`)** untuk aksen tombol atau highlight hover.
-- **Larangan Keras:** Jangan gunakan **Accent Pink (`#FA3890`)** sebagai warna teks kecil (*body copy*) di atas latar White (`#FFFFFF`) atau Ivory (`#FBF7F4`) karena rasio kontrasnya rendah.
+- Dominan gunakan **Cream White (`#FFF8EF`) + Primary Yellow (`#FFCC00`)** dengan teks **Near Black (`#161616`)**.
+- **Larangan Keras:** Hindari teks putih kecil di atas latar kuning `#FFCC00`. Selalu gunakan Near Black (`#161616`) di atas kuning.
 
 ---
 
-## 4. Tipografi & Utility CSS (`src/app/layout.tsx` & `src/app/globals.css`)
+## 4. Tipografi (`src/app/layout.tsx` & `src/app/globals.css`)
 
-- **Heading (`--font-heading`):** **Montserrat**
-  - Dimuat di `src/app/layout.tsx` sebagai *variable font* standar (`subsets: ["latin"]`, `variable: "--font-montserrat"`, `display: "swap"`) **tanpa** array `weight` atau `style` agar kompatibel dengan `@next/font/google` pada Next.js 15 di server build Vercel.
-- **Body & UI (`--font-body`):** **Poppins**
-  - Weights: `400`, `500`, `600`, `700`.
-- **Signature Utility Classes:**
-  - `.mv-heading-italic`: `Montserrat` ExtraBold (`800`), `italic`, `uppercase`, `letter-spacing: -0.02em`, `line-height: 1.05` untuk headline editorial section (`PILIH GAME & TOP UP`, `STATUS PESANAN`, `PERTANYAAN UMUM`).
-  - `.mv-corner-frame`: Bingkai putih berbatas `#EAD6E0` dengan siku sudut **Accent Pink (`#FA3890`)** `2.5px` di kiri-atas dan kanan-bawah.
+- **Display / Headline & Body (`--font-heading`, `--font-body`):** **Lato** (`400`, `700`, `900`) dengan fallback `Arial, sans-serif`.
+  - **Headline:** Lato Black (`900`) — besar, singkat, tegas (`.bp-heading`). Hindari memberi outline pada seluruh teks umum.
+  - **Body & UI:** Lato Regular (`400`) untuk informasi umum; Lato Bold (`700`) untuk label, CTA, dan harga.
 
 ---
 
-## 5. Pola UI & Fitur Utama Storefront My Velora
+## 5. Aturan Copywriting & Akurasi
 
-1. **Navbar & Footer (`Navbar.tsx`, `Footer.tsx`)**
-   - Latar penuh **Deep Plum (`#47023B`)**, logo `mv` bersih (`MyVeloraLogo`), tombol **Lacak Order** (`/cek-order`), dan tombol CTA utama **Top Up** berlatar `#FA3890`.
-2. **Hero & Katalog Game (`HeroSection.tsx`, `GameCatalogGrid.tsx`)**
-   - Kanvas Ivory `#FBF7F4` dengan headline Deep Plum `#47023B`.
-   - Grid 5 game (`ROBLOX`, `MOBILE LEGENDS`, `FREE FIRE`, `PUBG MOBILE`, `FC MOBILE`) dengan gradien Deep Plum di bagian bawah, aksen siku sudut `#FA3890`, dan tombol panah bulat (`ArrowRight`) tanpa ikon sparkle.
-3. **Metode Pembayaran Resmi (`PaymentStrip.tsx`, `PaymentLogos.tsx`)**
-   - Dibungkus dalam card putih `rounded-2xl border-[#EAD6E0]` di atas kanvas `#FBF7F4`.
-   - Di layar mobile, header rata kiri + garis pemisah tipis (`h-px`) di atas deretan badge pembayaran yang seragam (`h-10 min-w-[64px]`).
-4. **Checkout 5 Langkah (`DynamicCheckoutWizard.tsx`, `Step3Payment.tsx`, `Step4UploadProof.tsx`, `Step5Success.tsx`)**
-   - **Step 1:** Pilih nominal/paket item.
-   - **Step 2 (Validasi Akun Live via `POST /api/game/validate`):**
-     - Input `ID` dan `Server` (untuk MLBB) tampil 2 kolom sejajar di `sm:` ke atas.
-     - Debounce `700ms` dengan `AbortController`:
-       - **Roblox:** API resmi `users.roblox.com` + avatar `thumbnails.roblox.com` (memblokir submit hanya jika API resmi menyatakan `not_found`).
-       - **MLBB & Free Fire:** API komunitas *non-blocking* (menampilkan nickname + region bila tersedia; tetap mengizinkan checkout bila API sedang `unavailable`).
-       - **PUBG Mobile & FC Mobile:** Validasi format ID (`format_only`).
-   - **Step 3 (Pembayaran & QRIS Interaktif via `QrisDisplay.tsx`):**
-     - QRIS dari Admin Settings dapat diklik/diperbesar melalui modal lightbox (`Perbesar QRIS`) dan diunduh langsung (`Download QRIS`).
-   - **Step 4 (Upload Bukti Bayar Zero-Storage):**
-     - Mengirim `file`, `orderId`, dan `proofToken` ke `/api/upload`.
-     - File bukti transfer dikirim langsung *in-memory* ke Telegram Admin (`sendPhoto`) tanpa disimpan ke disk Vercel maupun Supabase Storage (`paymentProof` di DB hanya mencatat `"telegram"`).
-   - **Step 5 (Sukses & Konfirmasi WhatsApp):**
-     - Menampilkan ringkasan order + kotak arahan **Chat Admin via WhatsApp** dengan template pesan otomatis (mengambil nomor `admin_whatsapp` dari `/admin/settings`). Jika nomor WA belum diisi di Admin Settings, tombol `Cek status pesanan` otomatis menjadi CTA utama.
-5. **Lacak Pesanan (`/cek-order`, `OrderTracker.tsx`, `src/lib/hardcoded-orders.ts`)**
-   - Pencarian membaca daftar kode hardcode per game (`RBX-121712-ORDER`, `MLB-121712-ORDER`, `FF-121712-ORDER`, `PBG-121712-ORDER`, `FCM-121712-ORDER`) secara *case-insensitive*.
-   - Menampilkan status `Pending`, keterangan aktivasi (`Rp. 99,123`), dan `QrisDisplay` dinamis dari Admin Settings (tanpa menampilkan jumlah item, total harga, waktu order, dan tanpa menaruh kode asli di placeholder input).
-6. **Admin Portal (`/admin`)**
-   - Header **Deep Plum (`#47023B`)** dengan logo `mv` dan kanvas **Ivory (`#FBF7F4`)**.
-   - Upload aset toko (QRIS & banner) disimpan ke Supabase Storage bucket public bernama `assets`.
+- Bahasa Indonesia yang natural (istilah gaming dan tagline Inggris diperbolehkan), singkat, ringan, tidak memaksa, dan tidak berlebihan emoji.
+- **Akurasi Wajib:**
+  - Jangan pernah mengarang nominal harga, bonus, kecepatan proses, jumlah transaksi/testimoni fiktif, atau status order.
+  - `DEFAULT_TESTIMONIALS` dikosongkan (`[]`) hingga admin menambahkan ulasan asli di `/admin/settings`.
+  - **Disclaimer Non-Afiliasi:** Selalu nyatakan bahwa BLOXPOP adalah layanan top up independen dan bukan afiliasi resmi Roblox Corporation maupun penerbit game terkait.
 
 ---
 
-## 6. Gaya Bahasa & Copywriting (Brand Voice)
+## 6. Checklist Konfirmasi Owner (Sebelum Launch)
 
-- **Bahasa Publik:** Bahasa Indonesia yang jelas, sopan, langsung ke inti, dan ramah pengguna mobile.
-- **Pilar Kepercayaan yang Ditonjolkan:**
-  - Direct seller resmi & legal.
-  - **100% tanpa password akun** (hanya butuh Username / User ID).
-  - Transparan (kode cek unik per order, CS WhatsApp responsif pada jam operasional).
-- **Hindari:** Kalimat marketing AI yang bertele-tele, klaim palsu, atau label harga/metode bayar statis yang tidak sinkron dengan konfigurasi Admin.
-
----
-
-## 7. Checklist Handoff & Replikasi Brand
-
-Saat mereplikasi brand **My Velora** ke sub-project baru atau onboarding developer baru:
-
-1. **Salin Aset & Token Desain:**
-   - Folder `public/brand/`, seluruh file favicon di `public/` dan `src/app/`, `public/site.webmanifest`
-   - `src/app/globals.css`, `src/app/layout.tsx`, `src/components/ui/MyVeloraLogo.tsx`, `src/components/ui/QrisDisplay.tsx`
-2. **Environment Variables Wajib (Isi di `.env` & Hosting — Jangan Commit ke Git):**
-   - `DATABASE_URL` (PostgreSQL / Supabase Transaction Pooler)
-   - `SUPABASE_URL` & `SUPABASE_SERVICE_ROLE_KEY` (dengan bucket public `assets` aktif)
-   - `ADMIN_JWT_SECRET` (minimal 32 karakter), `ADMIN_USERNAME`, `ADMIN_PASSWORD`
-   - `TELEGRAM_BOT_TOKEN` & `TELEGRAM_ADMIN_CHAT_ID`
-   - `NEXT_PUBLIC_APP_URL` (opsional; isi URL produksi saat deploy)
-3. **Inisialisasi Database & Verifikasi:**
-   - `npx drizzle-kit push` — membuat skema tabel di database baru
-   - `npm run db:seed` — mengisi akun admin & konfigurasi awal dari environment
-   - `npx tsc --noEmit` & `npm run build` — memastikan typecheck dan build Next.js bersih
-4. **Checklist Deploy (Vercel + Cloudflare):**
-   - Pastikan **Framework Preset** di Vercel diset ke **`Next.js`** (bukan `Other`).
-   - Pastikan seluruh Environment Variables di atas sudah disalin ke **Vercel → Settings → Environment Variables**.
-   - Untuk custom domain di Cloudflare, set **Proxy status** ke **DNS only (awan abu-abu)** hingga verifikasi SSL Vercel berstatus **Valid Configuration**.
+1. Konfirmasi final penggunaan font **Lato** dan palet V1.0 bersama owner.
+2. Konfirmasi domain resmi, username media sosial (Instagram/TikTok), nomor WhatsApp admin, serta bot Telegram di `.env` / Admin Settings.
+3. Konfirmasi daftar produk, nominal, dan harga aktual per game di `/admin/settings`.
+4. Konfirmasi ketersediaan nama & merek BLOXPOP sebelum publikasi luas.
+5. Pertahankan disclaimer non-afiliasi resmi Roblox di footer dan materi promo.

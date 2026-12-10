@@ -31,7 +31,7 @@ export async function sendTelegramOrderNotification(order: Order): Promise<boole
       : `<tg-spoiler>${esc(order.orderId)}</tg-spoiler>`;
 
   const message = [
-    "✨ <b>ORDER MASUK — MY VELORA</b>",
+    "⚡ <b>ORDER MASUK — BLOXPOP</b>",
     "━━━━━━━━━━━━━━━━━━",
     `🎮 <b>Game:</b> <b>${esc(gameName)}</b>`,
     `🎯 <b>Item:</b> <b>${esc(itemDetail)}</b>`,

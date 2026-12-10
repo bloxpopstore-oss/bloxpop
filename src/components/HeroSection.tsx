@@ -1,77 +1,168 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ShieldCheck, Search, Star, Zap } from "lucide-react";
+import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { ArrowRight, Search, Grid, ShieldCheck } from "lucide-react";
+import { ComicSparks, CurrencyIcon } from "@/components/ui/ComicAccents";
 
 export function HeroSection({ bannerUrl = "" }: { bannerUrl?: string }) {
+  const router = useRouter();
+  const [orderQuery, setOrderQuery] = useState("");
+
+  const handleQuickTrack = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = orderQuery.trim().toUpperCase();
+    router.push(q ? `/cek-order?code=${encodeURIComponent(q)}` : "/cek-order");
+  };
+
   return (
-    <section className="relative w-full max-w-full overflow-hidden border-b border-[#EAD6E0] bg-[#FBF7F4]">
-      <div className="relative mx-auto max-w-6xl px-4 py-9 sm:py-16">
+    <section className="relative w-full max-w-full overflow-hidden">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 pt-5 sm:pt-7 pb-6 sm:pb-8">
+        {/* Optional Admin Promo Banner */}
         {bannerUrl ? (
-          <Link href="#katalog" className="mb-6 sm:mb-8 block overflow-hidden rounded-2xl border border-[#EAD6E0] shadow-sm mv-corner-frame">
-            <img src={bannerUrl} alt="Banner promo My Velora" className="max-h-72 w-full object-cover" />
+          <Link
+            href="#robux"
+            className="mb-5 block overflow-hidden rounded-3xl bp-brutal-card"
+          >
+            <img
+              src={bannerUrl}
+              alt="Banner promo BLOXPOP"
+              className="max-h-64 w-full object-cover"
+            />
           </Link>
         ) : null}
 
-        <div className="max-w-3xl w-full">
-          {/* Eyebrow Pill */}
-          <div className="inline-flex max-w-full overflow-hidden items-center rounded-full border border-[#EAD6E0] bg-[#F5D5E3]/60 px-3 py-1 text-[11px] sm:text-xs font-bold text-[#47023B] mb-4">
-            <span className="truncate min-w-0 tracking-wider uppercase">Layanan Top Up Game Instan</span>
-          </div>
+        {/* 12-Column Asymmetric Comic Bento Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          {/* === LEFT MAIN COMIC STAGE (lg:col-span-8) === */}
+          <div className="lg:col-span-8 relative overflow-hidden rounded-3xl border-[3px] border-[#161616] shadow-[7px_7px_0_#161616] bp-halftone-blue flex flex-col justify-between p-5 sm:p-7">
+            {/* Diagonal Red Comic Split on Top-Left */}
+            <div
+              className="absolute inset-y-0 left-0 w-[62%] bp-halftone-red pointer-events-none"
+              style={{ clipPath: "polygon(0 0, 100% 0, 68% 100%, 0 100%)" }}
+              aria-hidden="true"
+            />
 
-          {/* Focal Headline */}
-          <h1 className="max-w-2xl text-2xl min-[380px]:text-3xl font-extrabold leading-[1.14] tracking-tight sm:text-5xl font-heading text-[#47023B] break-words">
-            Robux & Voucher Game Resmi, Kirim Langsung ke Akun Kamu.
-          </h1>
+            {/* Bottom Yellow Corner Burst */}
+            <div
+              className="hidden sm:block absolute -right-12 -bottom-12 h-56 w-56 rounded-full bp-halftone-yellow border-[3px] border-[#161616] pointer-events-none opacity-95"
+              aria-hidden="true"
+            />
 
-          <p className="mt-3 max-w-xl text-sm sm:text-lg leading-relaxed text-[#6E3B65]">
-            Pilihan nominal lengkap untuk Roblox, MLBB, Free Fire, dan lainnya. Cukup scan QRIS, pesanan terverifikasi otomatis dalam 1–3 menit.
-          </p>
-
-          {/* Primary CTA */}
-          <div className="mt-6 sm:mt-8 flex flex-col items-stretch sm:items-center gap-3 sm:flex-row">
-            <Link
-              href="#katalog"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#47023B] px-6 sm:px-8 py-3 sm:py-3.5 text-sm sm:text-base font-bold text-white hover:bg-[#5E074F] transition-colors cursor-pointer shadow-sm"
+            {/* White Comic Starburst Behind Mascot on Right */}
+            <div
+              className="hidden sm:flex items-center justify-end absolute inset-y-0 right-2 w-[54%] pointer-events-none"
+              aria-hidden="true"
             >
-              <span>Mulai Top Up</span>
-              <ArrowRight className="h-4.5 w-4.5 sm:h-5 sm:w-5 shrink-0 text-[#FA3890]" />
-            </Link>
+              <svg viewBox="0 0 360 360" className="h-[105%] w-auto opacity-95">
+                <polygon
+                  points="180,10 212,86 290,34 260,116 346,118 278,176 348,236 262,240 286,322 206,278 180,350 150,276 74,320 102,238 14,230 88,174 22,114 106,118 82,36 156,88"
+                  fill="#FFF8EF"
+                  stroke="#161616"
+                  strokeWidth="6"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </div>
 
-            {/* Support Action */}
-            <Link
-              href="/cek-order"
-              className="inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-xs sm:text-sm font-semibold text-[#47023B] bg-white hover:bg-[#F5D5E3]/50 border border-[#EAD6E0] transition-colors"
-            >
-              <Search className="h-4 w-4 text-[#6E3B65] shrink-0" />
-              <span>Lacak Pesanan</span>
-            </Link>
-          </div>
+            <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 items-center gap-6 my-auto">
+              {/* Text Side */}
+              <div className="md:col-span-7">
+                <div className="inline-flex items-center gap-2 mb-3">
+                  <span className="-rotate-2 rounded-xl border-[2.5px] border-[#161616] bg-[#FFCC00] px-3.5 py-1 text-[11px] sm:text-xs font-black tracking-wider uppercase text-[#161616] shadow-[3px_3px_0_#161616]">
+                    TOP UP. POP OFF!
+                  </span>
+                  <ComicSparks className="h-6 w-6" />
+                </div>
 
-          {/* Social Proof & Trust Badges Strip */}
-          <div className="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-[#EAD6E0] flex flex-wrap items-center gap-x-4 sm:gap-x-6 gap-y-2.5 text-xs sm:text-sm text-[#6E3B65]">
-            <div className="flex items-center gap-1.5 font-medium text-[#47023B]">
-              <div className="flex text-amber-500">
-                <Star className="h-3.5 w-3.5 sm:h-4 sm:w-4 fill-amber-500" />
-                <Star className="h-3.5 w-3.5 sm:h-4 sm:w-4 fill-amber-500" />
-                <Star className="h-3.5 w-3.5 sm:h-4 sm:w-4 fill-amber-500" />
-                <Star className="h-3.5 w-3.5 sm:h-4 sm:w-4 fill-amber-500" />
-                <Star className="h-3.5 w-3.5 sm:h-4 sm:w-4 fill-amber-500" />
+                <h1 className="text-3xl min-[380px]:text-4xl sm:text-5xl text-white bp-comic-title uppercase tracking-tight">
+                  TOP UP ROBUX{" "}
+                  <span className="block text-[#FFCC00]">LANGSUNG POP OFF!</span>
+                </h1>
+
+                <div className="mt-4 -rotate-1 inline-block rounded-2xl border-[2.5px] border-[#161616] bg-white px-4 py-2.5 shadow-[4px_4px_0_#161616]">
+                  <p className="text-xs sm:text-sm font-bold text-[#161616] leading-snug">
+                    Pilih paket Robux &amp; game favoritmu tanpa password akun. Alur jelas, status langsung terpantau.
+                  </p>
+                </div>
+
+                <div className="mt-6 flex flex-col min-[420px]:flex-row items-stretch min-[420px]:items-center gap-3">
+                  <Link
+                    href="#robux"
+                    className="bp-brutal-btn-hero inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3 text-sm sm:text-base font-black cursor-pointer"
+                  >
+                    <span>Pilih Paket Robux</span>
+                    <ArrowRight className="h-4.5 w-4.5 shrink-0" strokeWidth={2.5} />
+                  </Link>
+                  <Link
+                    href="#katalog"
+                    className="inline-flex items-center justify-center gap-2 rounded-2xl border-[2.5px] border-[#161616] bg-white px-4 py-3 text-xs sm:text-sm font-black text-[#161616] shadow-[3px_3px_0_#161616] hover:bg-[#FFF0B3] transition-colors"
+                  >
+                    <Grid className="h-4 w-4 text-[#164BCB]" strokeWidth={2.5} />
+                    <span>Game Lainnya</span>
+                  </Link>
+                </div>
               </div>
-              <span className="font-bold text-[#47023B]">2.500+</span>
-              <span className="text-[#6E3B65]">Ulasan Puas</span>
+
+              {/* Mascot Burst Side */}
+              <div className="md:col-span-5 flex justify-center md:justify-end">
+                <div className="relative w-52 sm:w-60 md:w-full max-w-[260px]">
+                  <div className="absolute -top-3 -left-3 z-20 rounded-2xl border-2 border-[#161616] bg-white p-1.5 shadow-[3px_3px_0_#161616] -rotate-6">
+                    <CurrencyIcon gameId="roblox" size="md" />
+                  </div>
+                  <div className="relative aspect-square rounded-3xl border-[3px] border-[#161616] bg-[#FCEBD5] shadow-[5px_5px_0_#161616] overflow-hidden">
+                    <Image
+                      src="/brand/bloxpop-mascot.png"
+                      alt="Maskot BLOXPOP"
+                      fill
+                      sizes="(max-width: 768px) 240px, 260px"
+                      className="object-cover"
+                      priority
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* === RIGHT SINGLE UTILITY CARD: LACAK ORDER CEPAT (lg:col-span-4) === */}
+          <div className="lg:col-span-4 rounded-3xl border-[3px] border-[#161616] bg-[#FFCC00] shadow-[6px_6px_0_#161616] p-5 sm:p-6 flex flex-col justify-between gap-5">
+            <div>
+              <div className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#161616] bg-[#FF3030] px-3 py-1 text-[11px] font-black uppercase tracking-wider text-white shadow-[2px_2px_0_#161616]">
+                <Search className="h-3 w-3" strokeWidth={3} />
+                <span>LACAK ORDER CEPAT</span>
+              </div>
+              <h2 className="mt-3 text-xl sm:text-2xl font-black text-[#161616] leading-tight">
+                Cek Status Pesananmu
+              </h2>
+              <p className="mt-1.5 text-xs sm:text-sm font-bold text-[#161616]/85 leading-relaxed">
+                Sudah buat pesanan? Masukkan kode cek 8 karakter atau Order ID untuk melihat status verifikasi dan pengiriman.
+              </p>
             </div>
 
-            <div className="hidden sm:block h-3.5 w-px bg-[#EAD6E0]" />
+            <form onSubmit={handleQuickTrack} className="space-y-3">
+              <input
+                type="text"
+                value={orderQuery}
+                onChange={(e) => setOrderQuery(e.target.value.toUpperCase())}
+                placeholder="Kode Cek / Order ID"
+                aria-label="Kode Cek atau Order ID"
+                className="w-full rounded-xl border-[2.5px] border-[#161616] bg-white px-3.5 py-2.5 text-xs sm:text-sm font-black uppercase text-[#161616] placeholder:text-[#4A4A57]/70 placeholder:normal-case placeholder:font-bold focus:outline-none focus:ring-2 focus:ring-[#164BCB]"
+              />
+              <button
+                type="submit"
+                className="bp-brutal-btn-red w-full rounded-xl px-4 py-2.5 text-sm font-black cursor-pointer flex items-center justify-center gap-2"
+              >
+                <Search className="h-4 w-4" strokeWidth={2.5} />
+                <span>Cek Status Sekarang →</span>
+              </button>
+            </form>
 
-            <div className="flex items-center gap-1.5">
-              <Zap className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#FA3890] shrink-0" />
-              <span>Payout & Voucher Instan</span>
-            </div>
-
-            <div className="hidden sm:block h-3.5 w-px bg-[#EAD6E0]" />
-
-            <div className="flex items-center gap-1.5">
-              <ShieldCheck className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#47023B] shrink-0" />
-              <span>Legal & Privasi Terjaga</span>
+            <div className="rounded-2xl border-2 border-[#161616] bg-white/90 px-3.5 py-2.5 flex items-center gap-2 text-[11px] sm:text-xs font-bold text-[#161616]">
+              <ShieldCheck className="h-4 w-4 text-[#164BCB] shrink-0" strokeWidth={2.5} />
+              <span>Tanpa password akun • Pantau dengan kode cek 8 karakter</span>
             </div>
           </div>
         </div>

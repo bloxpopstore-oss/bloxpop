@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { logoutAdminAction } from "@/app/actions/auth";
-import { MyVeloraLogo } from "@/components/ui/MyVeloraLogo";
+import { BloxpopLogo } from "@/components/ui/BloxpopLogo";
 import { LayoutDashboard, Settings, LogOut, ExternalLink } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -15,16 +15,16 @@ export function AdminHeader() {
   const isSettingsActive = pathname.startsWith("/admin/settings");
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#5E074F] bg-[#47023B] text-white shadow-sm">
+    <header className="sticky top-0 z-40 border-b-2 border-[#161616] bg-[#292932] text-[#FFF8EF] shadow-sm">
       <div className="mx-auto max-w-7xl px-3 sm:px-6">
         {/* Desktop Header (md and up) */}
         <div className="hidden md:flex h-16 items-center justify-between gap-4">
           <div className="flex items-center gap-6">
             <Link href="/admin" className="flex items-center gap-2.5 transition-opacity hover:opacity-90">
-              <MyVeloraLogo variant="icon" size="sm" className="border border-white/15" />
+              <BloxpopLogo variant="avatar" size="sm" />
               <div className="flex flex-col">
-                <span className="font-heading text-sm font-bold leading-tight tracking-tight text-white">Admin Portal</span>
-                <span className="text-[10px] text-[#F5D5E3] font-medium">My Velora</span>
+                <span className="font-heading text-sm font-black leading-tight tracking-tight text-white">Admin Portal</span>
+                <span className="text-[10px] text-[#FFCC00] font-bold tracking-wider uppercase">BLOXPOP</span>
               </div>
             </Link>
 
@@ -34,10 +34,10 @@ export function AdminHeader() {
               <Link
                 href="/admin"
                 className={cn(
-                  "flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium transition-colors duration-150",
+                  "flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-bold transition-colors duration-150",
                   isOrdersActive
-                    ? "bg-white/15 text-white shadow-2xs"
-                    : "text-white/75 hover:bg-white/10 hover:text-white"
+                    ? "bg-[#FFCC00] text-[#161616] shadow-2xs"
+                    : "text-white/80 hover:bg-white/10 hover:text-white"
                 )}
               >
                 <LayoutDashboard className="h-4 w-4" />
@@ -46,10 +46,10 @@ export function AdminHeader() {
               <Link
                 href="/admin/settings"
                 className={cn(
-                  "flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium transition-colors duration-150",
+                  "flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-bold transition-colors duration-150",
                   isSettingsActive
-                    ? "bg-white/15 text-white shadow-2xs"
-                    : "text-white/75 hover:bg-white/10 hover:text-white"
+                    ? "bg-[#FFCC00] text-[#161616] shadow-2xs"
+                    : "text-white/80 hover:bg-white/10 hover:text-white"
                 )}
               >
                 <Settings className="h-4 w-4" />
@@ -63,7 +63,7 @@ export function AdminHeader() {
               href="/"
               target="_blank"
               rel="noreferrer"
-              className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "gap-1.5 text-white/80 hover:text-white hover:bg-white/10")}
+              className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "gap-1.5 text-white/85 hover:text-[#FFCC00] hover:bg-white/10")}
             >
               Lihat web <ExternalLink className="h-3.5 w-3.5" />
             </Link>
@@ -72,7 +72,7 @@ export function AdminHeader() {
                 type="submit"
                 className={cn(
                   buttonVariants({ variant: "outline", size: "sm" }),
-                  "gap-1.5 border-white/25 bg-white/10 text-white hover:bg-[#FA3890] hover:border-[#FA3890] hover:text-white"
+                  "gap-1.5 border-white/25 bg-white/10 text-white hover:bg-[#FF3030] hover:border-[#FF3030] hover:text-white"
                 )}
               >
                 <LogOut className="h-3.5 w-3.5" /> Logout
@@ -86,8 +86,8 @@ export function AdminHeader() {
           {/* Top Row: Brand & Actions */}
           <div className="flex items-center justify-between gap-2">
             <Link href="/admin" className="flex items-center gap-2 min-w-0">
-              <MyVeloraLogo variant="icon" size="sm" className="border border-white/15 shrink-0" />
-              <span className="font-heading text-sm font-bold truncate text-white">My Velora Admin</span>
+              <BloxpopLogo variant="avatar" size="sm" className="shrink-0" />
+              <span className="font-heading text-sm font-black truncate text-white">BLOXPOP Admin</span>
             </Link>
 
             <div className="flex items-center gap-1.5 shrink-0">
@@ -97,7 +97,7 @@ export function AdminHeader() {
                 rel="noreferrer"
                 className={cn(
                   buttonVariants({ variant: "ghost", size: "sm" }),
-                  "h-8 px-2 text-xs text-white/80 hover:text-white hover:bg-white/10 gap-1"
+                  "h-8 px-2 text-xs text-white/85 hover:text-[#FFCC00] hover:bg-white/10 gap-1"
                 )}
               >
                 <span className="hidden xs:inline">Web</span>
@@ -108,7 +108,7 @@ export function AdminHeader() {
                   type="submit"
                   className={cn(
                     buttonVariants({ variant: "outline", size: "sm" }),
-                    "h-8 px-2.5 text-xs border-white/25 bg-white/10 text-white hover:bg-[#FA3890] hover:border-[#FA3890] gap-1"
+                    "h-8 px-2.5 text-xs border-white/25 bg-white/10 text-white hover:bg-[#FF3030] hover:border-[#FF3030] gap-1"
                   )}
                 >
                   <LogOut className="h-3.5 w-3.5" />
@@ -119,13 +119,13 @@ export function AdminHeader() {
           </div>
 
           {/* Bottom Row: Navigation Tabs */}
-          <nav className="grid grid-cols-2 gap-1.5 rounded-lg border border-white/15 bg-[#5E074F]/60 p-1" aria-label="Menu Admin Mobile">
+          <nav className="grid grid-cols-2 gap-1.5 rounded-lg border border-white/15 bg-[#161616]/50 p-1" aria-label="Menu Admin Mobile">
             <Link
               href="/admin"
               className={cn(
-                "flex items-center justify-center gap-1.5 rounded-md py-1.5 text-xs font-medium transition-all duration-150",
+                "flex items-center justify-center gap-1.5 rounded-md py-1.5 text-xs font-bold transition-all duration-150",
                 isOrdersActive
-                  ? "bg-white text-[#47023B] shadow-xs font-semibold"
+                  ? "bg-[#FFCC00] text-[#161616] shadow-xs"
                   : "text-white/80 hover:text-white"
               )}
             >
@@ -135,9 +135,9 @@ export function AdminHeader() {
             <Link
               href="/admin/settings"
               className={cn(
-                "flex items-center justify-center gap-1.5 rounded-md py-1.5 text-xs font-medium transition-all duration-150",
+                "flex items-center justify-center gap-1.5 rounded-md py-1.5 text-xs font-bold transition-all duration-150",
                 isSettingsActive
-                  ? "bg-white text-[#47023B] shadow-xs font-semibold"
+                  ? "bg-[#FFCC00] text-[#161616] shadow-xs"
                   : "text-white/80 hover:text-white"
               )}
             >
