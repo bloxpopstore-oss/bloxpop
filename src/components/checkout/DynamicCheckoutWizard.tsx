@@ -21,6 +21,7 @@ import {
   RefreshCw,
   Box,
   User,
+  Flame,
 } from "lucide-react";
 import type { GameConfig } from "@/lib/games";
 
@@ -40,11 +41,11 @@ type AccountValidationState =
 
 interface DynamicCheckoutWizardProps {
   gameConfig: GameConfig;
-  packages?: Array<{ id: string; name: string; price: number; amount?: number }>;
+  packages?: Array<{ id: string; name: string; price: number; amount?: number; popular?: boolean }>;
   rekeningList: Array<{ bank: string; nomor: string; atasNama: string }>;
   qrImageUrl?: string;
   initialPackageId?: string;
-  defaultPackages?: Array<{ id: string; name: string; price: number; amount?: number }>;
+  defaultPackages?: Array<{ id: string; name: string; price: number; amount?: number; popular?: boolean }>;
   adminWhatsapp?: string;
 }
 
@@ -364,9 +365,10 @@ export function DynamicCheckoutWizard({
               </div>
 
               {/* Nominal Cards Grid */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-3.5">
+              <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-x-3 gap-y-4 sm:gap-x-3.5 sm:gap-y-4 pt-1">
                 {availablePackages.map((item) => {
                   const isSelected = selectedPackage.id === item.id;
+                  const isBestSeller = Boolean(item.popular || item.price === 100000);
                   return (
                     <button
                       type="button"
@@ -374,12 +376,21 @@ export function DynamicCheckoutWizard({
                       onClick={() => setSelectedPackage(item)}
                       aria-pressed={isSelected}
                       className={cn(
-                        "relative rounded-2xl border-[2.5px] border-[#161616] p-3 text-center transition-all duration-150 cursor-pointer flex flex-col items-center justify-between min-w-0",
+                        "relative rounded-2xl border-[2.5px] border-[#161616] p-3 pt-4 text-center transition-all duration-150 cursor-pointer flex flex-col items-center justify-between min-w-0",
                         isSelected
-                          ? "bg-[#FFCC00] shadow-[4px_4px_0_#161616] -translate-y-0.5"
-                          : "bg-white hover:bg-[#FFF8EF] hover:shadow-[3px_3px_0_#161616]"
+                          ? cn("bg-[#FFCC00] shadow-[4px_4px_0_#161616] -translate-y-0.5", isBestSeller && "ring-2 ring-[#164BCB]")
+                          : isBestSeller
+                            ? "bg-[#FFF0B3] ring-2 ring-[#FFCC00] shadow-[4px_4px_0_#161616] hover:bg-[#FFE680]"
+                            : "bg-white hover:bg-[#FFF8EF] hover:shadow-[3px_3px_0_#161616]"
                       )}
                     >
+                      {isBestSeller && (
+                        <span className="absolute -top-3 left-1/2 -translate-x-1/2 z-10 inline-flex items-center gap-1 whitespace-nowrap rounded-full border-2 border-[#161616] bg-[#164BCB] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white shadow-[2px_2px_0_#161616]">
+                          <Flame className="h-3 w-3 text-[#FFCC00] fill-[#FFCC00]" aria-hidden="true" />
+                          Best Seller
+                        </span>
+                      )}
+
                       {isSelected && (
                         <span
                           aria-hidden="true"

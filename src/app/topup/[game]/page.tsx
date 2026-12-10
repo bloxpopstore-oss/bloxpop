@@ -58,7 +58,7 @@ export default async function TopupGamePage({ params, searchParams }: PageProps)
         name: String(p.name || defaultName),
         amount,
         price: Number(p.price) || 0,
-        popular: Boolean(p.popular || (isRoblox && amount === 6500)),
+        popular: Boolean(p.popular || Number(p.price) === 100000 || (isRoblox && amount === 6500)),
       };
     }
   );

@@ -40,7 +40,7 @@ export default async function HomePage() {
       name: String(p.name || `${amount.toLocaleString("id-ID")} Robux`),
       amount,
       price: Number(p.price) || 0,
-      popular: Boolean(p.popular || amount === 6500),
+      popular: Boolean(p.popular || Number(p.price) === 100000 || amount === 6500),
     };
   });
 
