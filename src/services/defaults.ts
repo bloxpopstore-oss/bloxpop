@@ -35,8 +35,137 @@ export interface DefaultTestimonialItem {
   time?: string;
 }
 
-/** Kosong secara default — testimoni nyata dapat ditambahkan dari Admin Settings. */
-export const DEFAULT_TESTIMONIALS: DefaultTestimonialItem[] = [];
+export const DEFAULT_TESTIMONIALS: DefaultTestimonialItem[] = [
+  {
+    name: "Fajar",
+    game: "Roblox (2.000 Robux)",
+    robux: 2000,
+    time: "2 menit lalu",
+    quote: "Gila cepet banget! Habis upload bukti transfer, Robux langsung masuk. Trusted seller!",
+  },
+  {
+    name: "Wahyu Pratama",
+    game: "Mobile Legends (1.200 💎)",
+    time: "5 menit lalu",
+    quote: "Awalnya sempat ragu karena harganya murah, ternyata aman banget tanpa minta password. Mantap!",
+  },
+  {
+    name: "x_shadow99",
+    game: "Roblox (6.500 Robux)",
+    robux: 6500,
+    time: "9 menit lalu",
+    quote: "Beli 6.500 robux masuk utuh tanpa potongan aneh-aneh. Recommended buat anak Blox Fruits.",
+  },
+  {
+    name: "Doni Saputra",
+    game: "Free Fire (720 💎)",
+    time: "14 menit lalu",
+    quote: "Udah 4x order di BLOXPOP buat adik, selalu lancar. QRIS langsung kebaca, status order bisa dilacak real-time.",
+  },
+  {
+    name: "alvin.rbx",
+    game: "Roblox (3.800 Robux)",
+    robux: 3800,
+    time: "18 menit lalu",
+    quote: "Adminnya fast respon banget pas gw bingung setting gamepass. Top tier service!",
+  },
+  {
+    name: "Bagus",
+    game: "PUBG Mobile (1.000 UC)",
+    time: "25 menit lalu",
+    quote: "UC PUBG mendarat kilat. Langsung bisa gacha skin baru. Makasih BLOXPOP!",
+  },
+  {
+    name: "Arief Rahman",
+    game: "FC Mobile (520 FP)",
+    time: "31 menit lalu",
+    quote: "Top up FC Points prosesnya sat set, cuma butuh UID akun tanpa ribet login.",
+  },
+  {
+    name: "kyrie_fn",
+    game: "Mobile Legends (Weekly Pass)",
+    time: "38 menit lalu",
+    quote: "Weekly Diamond Pass langsung aktif, dapet harga ramah kantong lagi. Langganan terus ini mah.",
+  },
+  {
+    name: "Tiara",
+    game: "Roblox (2.450 Robux)",
+    robux: 2450,
+    time: "42 menit lalu",
+    quote: "Pertama kali beli robux online sendiri, gampang banget alurnya gak bikin pusing.",
+  },
+  {
+    name: "Dinda Maharani",
+    game: "Mobile Legends (500 💎)",
+    time: "49 menit lalu",
+    quote: "Langganan tiap awal season buat borong skin starlight. Aman dan amanah di BLOXPOP.",
+  },
+  {
+    name: "frostbyte_",
+    game: "PUBG Mobile (1.800 UC)",
+    time: "1 jam lalu",
+    quote: "Harga UC masuk akal banget. Udah order berkali-kali ga pernah mengecewakan.",
+  },
+  {
+    name: "Rian",
+    game: "Roblox (13.250 Robux)",
+    robux: 13250,
+    time: "1 jam lalu",
+    quote: "Order nominal gede 13k robux sempat deg-degan, ternyata beres lancar. Keren parah.",
+  },
+  {
+    name: "Surya Wijaya",
+    game: "Free Fire (1.450 💎)",
+    time: "1 jam lalu",
+    quote: "Buat para player FF ga usah ragu, diamond langsung masuk via ID Player.",
+  },
+  {
+    name: "zack_mlbb",
+    game: "Mobile Legends (750 💎)",
+    time: "2 jam lalu",
+    quote: "Server dan ID langsung tervalidasi otomatis. Gak pake drama salah kirim.",
+  },
+  {
+    name: "Ilham",
+    game: "Roblox (4.400 Robux)",
+    robux: 4400,
+    time: "2 jam lalu",
+    quote: "Top up robux paling sat set. CS di WhatsApp juga ramah kalo mau tanya-tanya.",
+  },
+  {
+    name: "Hendra Gunawan",
+    game: "FC Mobile (1.075 FP)",
+    time: "2 jam lalu",
+    quote: "Beli FC Points buat pack event baru, proses cepat dan pembayaran QRIS praktis.",
+  },
+  {
+    name: "reihan_gaming",
+    game: "Roblox (5.800 Robux)",
+    robux: 5800,
+    time: "3 jam lalu",
+    quote: "Pake metode gamepass roblox aman, grup payout juga lancar jaya di BLOXPOP.",
+  },
+  {
+    name: "daniellll_",
+    game: "Roblox (20.000 Robux)",
+    robux: 20000,
+    time: "4 jam lalu",
+    quote: "Sultan approved! 20.000 Robux masuk selamat tanpa kendala. Sukses selalu buat BLOXPOP.",
+  },
+  {
+    name: "Aditya Nugraha",
+    game: "Roblox (3.100 Robux)",
+    robux: 3100,
+    time: "5 jam lalu",
+    quote: "Tracking pesanan di webnya transparan banget, tau progres udah diproses atau belum.",
+  },
+  {
+    name: "bocil_ff",
+    game: "Free Fire (Membership)",
+    time: "6 jam lalu",
+    quote: "Langganan beli membership mingguan di sini. Murah dan cepet.",
+  },
+];
 
 export interface UniversalGamePackage {
   id: string;
