@@ -19,6 +19,17 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://bloxpopstore1.com"),
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    url: "/",
+    siteName: "BLOXPOP",
+    title: "BLOXPOP — Top Up. Pop Off! | Top Up Robux & Game",
+    description:
+      "Siap lanjut main? Cek pilihan top up Robux, Mobile Legends, Free Fire, PUBG Mobile, dan FC Mobile di BLOXPOP. Alur jelas, tanpa password akun, dan mudah dilacak.",
+  },
   title: "BLOXPOP — Top Up. Pop Off! | Top Up Robux & Game",
   description:
     "Siap lanjut main? Cek pilihan top up Robux, Mobile Legends, Free Fire, PUBG Mobile, dan FC Mobile di BLOXPOP. Alur jelas, tanpa password akun, dan mudah dilacak.",
