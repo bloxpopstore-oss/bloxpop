@@ -14,6 +14,11 @@ export interface Testimonial {
 
 function TestimonialCard({ item }: { item: Testimonial }) {
   const isUsername = item.name.includes("_") || item.name.includes(".");
+  const badgeLabel =
+    item.game?.trim() ||
+    (item.robux && item.robux > 0
+      ? `${item.robux.toLocaleString("id-ID")} Robux`
+      : "");
 
   return (
     <div className="w-[260px] sm:w-[340px] shrink-0 rounded-2xl bp-brutal-card-sm p-4 sm:p-5 transition-all duration-200 hover:border-[#164BCB] flex flex-col justify-between select-none">
@@ -52,9 +57,9 @@ function TestimonialCard({ item }: { item: Testimonial }) {
         </div>
 
         {/* Game Tag */}
-        {item.game && (
+        {badgeLabel && (
           <span className="shrink-0 text-[10px] font-black text-[#161616] rounded-full bg-[#FFCC00] px-2.5 py-0.5 border border-[#161616]">
-            {item.game}
+            {badgeLabel}
           </span>
         )}
       </div>

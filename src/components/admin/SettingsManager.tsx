@@ -24,7 +24,7 @@ interface Props {
   initialQrImageUrl?: string;
   initialAdminWhatsapp?: string;
   initialServiceHours?: string;
-  initialTestimonials?: { name: string; quote: string; robux?: number }[];
+  initialTestimonials?: { name: string; quote: string; game?: string; robux?: number }[];
   initialBannerImageUrl?: string;
 }
 
@@ -196,6 +196,7 @@ export function SettingsManager({
         .map((t) => ({
           name: (t.name || "").trim(),
           quote: (t.quote || "").trim(),
+          game: (t.game || "").trim() || undefined,
           robux: t.robux && Number(t.robux) > 0 ? Number(t.robux) : undefined,
         }));
 
@@ -539,7 +540,7 @@ export function SettingsManager({
         <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4">
           <div>
             <CardTitle className="text-base">Testimoni pelanggan</CardTitle>
-            <p className="text-sm text-muted-foreground">Hanya tampilkan ulasan nyata dengan izin pelanggan.</p>
+            <p className="text-sm text-muted-foreground">Kelola ulasan yang tampil di bagian testimoni homepage.</p>
           </div>
           <Button
             type="button"
@@ -557,10 +558,10 @@ export function SettingsManager({
               Belum ada testimoni. Bagian ini tidak ditampilkan di homepage sampai admin menambahkan ulasan.
             </p>
           ) : testimonials.map((item, idx) => (
-            <div key={idx} className="flex flex-col gap-2.5 rounded-lg border border-border/80 bg-secondary/40 p-3 sm:grid sm:grid-cols-[1fr_2fr_130px_auto] sm:items-center">
+            <div key={idx} className="flex flex-col gap-2.5 rounded-lg border border-border/80 bg-secondary/40 p-3 sm:grid sm:grid-cols-[1fr_2fr_1fr_115px_auto] sm:items-center">
               <Input
                 aria-label="Nama pelanggan"
-                placeholder="Nama (dengan izin)"
+                placeholder="Nama / Username"
                 value={item.name}
                 onChange={(e) => {
                   const next = [...testimonials];
@@ -576,6 +577,17 @@ export function SettingsManager({
                 onChange={(e) => {
                   const next = [...testimonials];
                   next[idx] = { ...next[idx], quote: e.target.value };
+                  setTestimonials(next);
+                }}
+                className="bg-background/90 text-foreground text-sm border-border/80"
+              />
+              <Input
+                aria-label="Tag game / paket"
+                placeholder="Game / Paket (opsional)"
+                value={item.game ?? ""}
+                onChange={(e) => {
+                  const next = [...testimonials];
+                  next[idx] = { ...next[idx], game: e.target.value };
                   setTestimonials(next);
                 }}
                 className="bg-background/90 text-foreground text-sm border-border/80"

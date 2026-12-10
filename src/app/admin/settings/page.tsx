@@ -39,7 +39,7 @@ export default async function AdminSettingsPage() {
     getConfigValue<string>("qr_image_url", ""),
     getConfigValue<string>("admin_whatsapp", DEFAULT_ADMIN_WHATSAPP),
     getConfigValue<string>("service_hours", DEFAULT_SERVICE_HOURS),
-    getConfigValue<{ name: string; quote: string; robux?: number }[]>("testimonials", []),
+    getConfigValue<{ name: string; quote: string; game?: string; robux?: number }[]>("testimonials", []),
     getConfigValue<string>("banner_image_url", ""),
   ]);
 

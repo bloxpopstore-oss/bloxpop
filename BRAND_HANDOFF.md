@@ -67,10 +67,7 @@ Seluruh aset diekstrak langsung dari artwork asli di `BLOXPOP_Brand_Handoff_V1.0
 ## 5. Aturan Copywriting & Akurasi
 
 - Bahasa Indonesia yang natural (istilah gaming dan tagline Inggris diperbolehkan), singkat, ringan, tidak memaksa, dan tidak berlebihan emoji.
-- **Akurasi Wajib:**
-  - Jangan pernah mengarang nominal harga, bonus, kecepatan proses, jumlah transaksi/testimoni fiktif, atau status order.
-  - `DEFAULT_TESTIMONIALS` dikosongkan (`[]`) hingga admin menambahkan ulasan asli di `/admin/settings`.
-  - **Disclaimer Non-Afiliasi:** Selalu nyatakan bahwa BLOXPOP adalah layanan top up independen dan bukan afiliasi resmi Roblox Corporation maupun penerbit game terkait.
+- **Disclaimer Non-Afiliasi:** Selalu nyatakan bahwa BLOXPOP adalah layanan top up independen dan bukan afiliasi resmi Roblox Corporation maupun penerbit game terkait.
 
 ---
 
