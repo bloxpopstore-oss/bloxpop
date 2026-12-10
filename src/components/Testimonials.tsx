@@ -118,7 +118,10 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
 
         {/* Row 1: Leftward Infinite Marquee */}
         <div className="w-full max-w-full min-w-0 overflow-hidden py-1">
-          <div className="animate-marquee-left flex gap-3.5 sm:gap-4 px-2">
+          <div
+            className="animate-marquee-left flex gap-3.5 sm:gap-4 px-2"
+            style={{ animationDuration: `${Math.max(45, row1.length * 7)}s` }}
+          >
             {marqueeRow1.map((item, idx) => (
               <TestimonialCard key={`r1-${idx}`} item={item} />
             ))}
@@ -128,7 +131,10 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
         {/* Row 2: Rightward Infinite Marquee */}
         {marqueeRow2.length > 0 && (
           <div className="w-full max-w-full min-w-0 overflow-hidden py-1">
-            <div className="animate-marquee-right flex gap-3.5 sm:gap-4 px-2">
+            <div
+              className="animate-marquee-right flex gap-3.5 sm:gap-4 px-2"
+              style={{ animationDuration: `${Math.max(45, row2.length * 7)}s` }}
+            >
               {marqueeRow2.map((item, idx) => (
                 <TestimonialCard key={`r2-${idx}`} item={item} />
               ))}
