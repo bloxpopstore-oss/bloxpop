@@ -17,7 +17,7 @@ import {
   UniversalGamePackage,
 } from "@/services/defaults";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export default async function HomePage() {
   const [rawPricing, testimonials, adminWhatsapp, bannerUrl, rekeningList, serviceHours] =

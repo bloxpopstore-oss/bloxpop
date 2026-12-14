@@ -4,16 +4,19 @@ import { Footer } from "@/components/Footer";
 import { GameComicBanner } from "@/components/checkout/GameComicBanner";
 import { DynamicCheckoutWizard } from "@/components/checkout/DynamicCheckoutWizard";
 import { BloxpopTrustBar } from "@/components/ui/ComicAccents";
-import { getGameConfig } from "@/lib/games";
+import { getGameConfig, GAMES } from "@/lib/games";
 import { getConfigValue, RekeningItem } from "@/services/config";
 import { DEFAULT_REKENING, DEFAULT_ADMIN_WHATSAPP, getDefaultPackagesForGame, UniversalGamePackage } from "@/services/defaults";
 import { Metadata } from "next";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
+
+export function generateStaticParams() {
+  return Object.keys(GAMES).map((game) => ({ game }));
+}
 
 interface PageProps {
   params: Promise<{ game: string }>;
-  searchParams: Promise<{ package?: string }>;
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -27,9 +30,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default async function TopupGamePage({ params, searchParams }: PageProps) {
+export default async function TopupGamePage({ params }: PageProps) {
   const { game } = await params;
-  const { package: initialPackageId } = await searchParams;
 
   const gameConfig = getGameConfig(game);
   if (!gameConfig) {
@@ -76,7 +78,6 @@ export default async function TopupGamePage({ params, searchParams }: PageProps)
             packages={packages && packages.length > 0 ? packages : defaultPackages}
             rekeningList={rekeningList}
             qrImageUrl={qrImageUrl}
-            initialPackageId={initialPackageId}
             adminWhatsapp={adminWhatsapp}
           />
 

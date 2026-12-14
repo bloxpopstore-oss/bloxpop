@@ -74,6 +74,7 @@ export function GameCatalogGrid() {
             <Link
               key={game.id}
               href={`/topup/${game.id}`}
+              prefetch={false}
               className="group rounded-3xl border-[3px] border-[#161616] bg-white shadow-[5px_5px_0_#161616] hover:-translate-y-1 hover:shadow-[7px_7px_0_#161616] transition-all overflow-hidden flex flex-col justify-between cursor-pointer"
             >
               {/* Color-coded Comic Header Band */}

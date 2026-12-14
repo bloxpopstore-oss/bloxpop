@@ -47,6 +47,7 @@ export function Footer() {
                 <li key={l.href}>
                   <Link
                     href={l.href}
+                    prefetch={false}
                     className="text-[#FFF8EF]/85 transition-colors duration-150 hover:text-[#FFCC00]"
                   >
                     {l.label}
@@ -67,6 +68,7 @@ export function Footer() {
                   <li key={l.href}>
                     <Link
                       href={l.href}
+                      prefetch={false}
                       className="text-[#FFF8EF]/85 transition-colors duration-150 hover:text-[#FFCC00]"
                     >
                       {l.label}

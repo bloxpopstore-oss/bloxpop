@@ -24,6 +24,7 @@ export function HeroSection({ bannerUrl = "" }: { bannerUrl?: string }) {
         {bannerUrl ? (
           <Link
             href="#robux"
+            prefetch={false}
             className="mb-5 block overflow-hidden rounded-3xl bp-brutal-card"
           >
             <img
@@ -91,6 +92,7 @@ export function HeroSection({ bannerUrl = "" }: { bannerUrl?: string }) {
                 <div className="mt-6 flex flex-col min-[420px]:flex-row items-stretch min-[420px]:items-center gap-3">
                   <Link
                     href="#robux"
+                    prefetch={false}
                     className="bp-brutal-btn-hero inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3 text-sm sm:text-base font-black cursor-pointer"
                   >
                     <span>Pilih Paket Robux</span>
@@ -98,6 +100,7 @@ export function HeroSection({ bannerUrl = "" }: { bannerUrl?: string }) {
                   </Link>
                   <Link
                     href="#katalog"
+                    prefetch={false}
                     className="inline-flex items-center justify-center gap-2 rounded-2xl border-[2.5px] border-[#161616] bg-white px-4 py-3 text-xs sm:text-sm font-black text-[#161616] shadow-[3px_3px_0_#161616] hover:bg-[#FFF0B3] transition-colors"
                   >
                     <Grid className="h-4 w-4 text-[#164BCB]" strokeWidth={2.5} />

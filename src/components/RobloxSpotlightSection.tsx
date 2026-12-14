@@ -113,6 +113,7 @@ export function RobloxSpotlightSection({
 
             <Link
               href={`/topup/roblox?package=${encodeURIComponent(selected.id)}`}
+              prefetch={false}
               className="bp-brutal-btn-hero inline-flex items-center justify-center gap-2 rounded-2xl px-5 sm:px-6 py-3 text-xs sm:text-sm font-black cursor-pointer shrink-0"
             >
               <span>Lanjut Top Up {selected.name}</span>
