@@ -645,20 +645,20 @@ export function DynamicCheckoutWizard({
                 </div>
               </div>
 
-              <div className="mt-6 flex items-center justify-between gap-3">
+              <div className="mt-6 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3">
                 <Button
                   type="button"
                   variant="outline"
                   onClick={() => setStep(1)}
                   disabled={submitting}
-                  className="border-2 border-[#161616] bg-white text-[#161616] font-black rounded-xl shadow-[2px_2px_0_#161616] hover:bg-[#FFF0B3]"
+                  className="w-full sm:w-auto border-2 border-[#161616] bg-white text-[#161616] font-black rounded-xl shadow-[2px_2px_0_#161616] hover:bg-[#FFF0B3]"
                 >
-                  <ArrowLeft className="h-4 w-4" strokeWidth={2.5} /> Ganti Paket
+                  <ArrowLeft className="h-4 w-4 shrink-0" strokeWidth={2.5} /> Ganti Paket
                 </Button>
                 <Button
                   type="submit"
                   disabled={submitting}
-                  className="bp-brutal-btn-hero rounded-2xl px-6 h-11 font-black"
+                  className="bp-brutal-btn-hero w-full sm:w-auto rounded-2xl px-6 h-11 font-black"
                 >
                   {submitting ? (
                     <>
@@ -666,7 +666,7 @@ export function DynamicCheckoutWizard({
                     </>
                   ) : (
                     <>
-                      Lanjut ke Pembayaran <ArrowRight className="h-4 w-4" strokeWidth={2.5} />
+                      Lanjut ke Pembayaran <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={2.5} />
                     </>
                   )}
                 </Button>
@@ -807,10 +807,11 @@ export function DynamicCheckoutWizard({
               type="button"
               disabled={!selectedPackage || !selectedPackage.price}
               onClick={() => setStep(2)}
-              className="bp-brutal-btn-red rounded-xl px-4 h-10 text-xs sm:text-sm font-black shrink-0 disabled:opacity-50"
+              className="bp-brutal-btn-red rounded-xl px-3.5 sm:px-4 h-10 text-xs sm:text-sm font-black shrink-0 disabled:opacity-50"
             >
-              <span>Lanjut ke Data Akun</span>
-              <ArrowRight className="h-4 w-4" strokeWidth={2.5} />
+              <span className="hidden min-[380px]:inline">Lanjut ke Data Akun</span>
+              <span className="min-[380px]:hidden">Lanjut</span>
+              <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={2.5} />
             </Button>
           </div>
         </div>

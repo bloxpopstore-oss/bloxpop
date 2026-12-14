@@ -133,7 +133,7 @@ export function Step4UploadProof({ orderId, proofToken, onSubmitProof, onSuccess
           type="button"
           disabled={!file || uploading}
           onClick={handleUploadAndSubmit}
-          className="bp-brutal-btn-hero rounded-2xl px-6 h-11 font-black disabled:opacity-50"
+          className="bp-brutal-btn-hero w-full sm:w-auto rounded-2xl px-6 h-11 font-black disabled:opacity-50"
         >
           {uploading && <Loader2 className="h-4 w-4 animate-spin" />}
           {uploading ? "Mengirim bukti..." : "Konfirmasi pembayaran"}

@@ -118,7 +118,7 @@ export function Step3Payment({ order, rekeningList, qrImageUrl, onNext }: Step3P
         <Button
           type="button"
           onClick={onNext}
-          className="bp-brutal-btn-hero rounded-2xl px-6 h-11 font-black"
+          className="bp-brutal-btn-hero w-full sm:w-auto rounded-2xl px-6 h-11 font-black"
         >
           Saya sudah transfer
         </Button>
