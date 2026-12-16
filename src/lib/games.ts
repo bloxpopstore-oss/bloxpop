@@ -39,7 +39,6 @@ export const GAMES: Record<string, GameConfig> = {
     name: "Roblox",
     shortName: "Roblox",
     publisher: "Roblox Corporation",
-    badge: "Fokus Utama",
     currencyName: "Robux",
     currencyUnit: "R$",
     icon: "🎮",

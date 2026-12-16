@@ -37,7 +37,7 @@ export function RobloxSpotlightSection({
           {/* Top Bar */}
           <div className="flex flex-wrap items-center gap-2.5 mb-5 sm:mb-6">
             <span className="bp-ribbon-red rounded-full px-3.5 py-1 text-[11px] font-black uppercase tracking-wider">
-              FOKUS UTAMA • ROBLOX
+              ROBLOX
             </span>
             <div className="bp-ribbon-yellow inline-block rounded-xl px-4 py-1">
               <h2 className="text-lg sm:text-2xl font-black text-[#161616] skew-x-[6deg]">
