@@ -141,7 +141,7 @@ export function HeroSection({ bannerUrl = "" }: { bannerUrl?: string }) {
                 Cek Status Pesananmu
               </h2>
               <p className="mt-1.5 text-xs sm:text-sm font-bold text-[#161616]/85 leading-relaxed">
-                Sudah buat pesanan? Masukkan kode cek 8 karakter atau Order ID untuk melihat status verifikasi dan pengiriman.
+                Sudah konfirmasi ke Admin WA? Masukkan Order ID dari admin untuk melihat status verifikasi dan pengiriman.
               </p>
             </div>
 
@@ -150,8 +150,8 @@ export function HeroSection({ bannerUrl = "" }: { bannerUrl?: string }) {
                 type="text"
                 value={orderQuery}
                 onChange={(e) => setOrderQuery(e.target.value.toUpperCase())}
-                placeholder="Kode Cek / Order ID"
-                aria-label="Kode Cek atau Order ID"
+                placeholder="Masukkan Order ID dari Admin WA"
+                aria-label="Order ID dari Admin WA"
                 className="w-full rounded-xl border-[2.5px] border-[#161616] bg-white px-3.5 py-2.5 text-xs sm:text-sm font-black uppercase text-[#161616] placeholder:text-[#4A4A57]/70 placeholder:normal-case placeholder:font-bold focus:outline-none focus:ring-2 focus:ring-[#164BCB]"
               />
               <button
@@ -165,7 +165,7 @@ export function HeroSection({ bannerUrl = "" }: { bannerUrl?: string }) {
 
             <div className="rounded-2xl border-2 border-[#161616] bg-white/90 px-3.5 py-2.5 flex items-center gap-2 text-[11px] sm:text-xs font-bold text-[#161616]">
               <ShieldCheck className="h-4 w-4 text-[#164BCB] shrink-0" strokeWidth={2.5} />
-              <span>Tanpa password akun • Pantau dengan kode cek 8 karakter</span>
+              <span>Tanpa password akun • Lacak dengan Order ID resmi</span>
             </div>
           </div>
         </div>

@@ -62,10 +62,7 @@ export function Step3Payment({ order, rekeningList, qrImageUrl, onNext }: Step3P
         </div>
         <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 border-t border-[#E6DAC6] pt-3 text-xs text-[#4A4A57]">
           <span>
-            Order ID: <code className="font-mono text-[#161616] font-bold">{order.orderId}</code>
-          </span>
-          <span>
-            Kode cek: <code className="font-mono font-bold text-[#161616]">{order.code}</code>
+            Kode Cek Status: <code className="font-mono font-bold text-[#161616]">{order.code}</code>
           </span>
         </div>
       </div>
@@ -77,7 +74,7 @@ export function Step3Payment({ order, rekeningList, qrImageUrl, onNext }: Step3P
             src={qrImageUrl}
             alt="QRIS pembayaran BLOXPOP"
             caption="Scan QRIS BLOXPOP untuk membayar."
-            downloadFilename={`qris-${order.orderId}.png`}
+            downloadFilename={`qris-${order.code}.png`}
           />
         )}
         <ul className="mt-2.5 space-y-2.5">
