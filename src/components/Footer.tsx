@@ -80,7 +80,7 @@ export function Footer() {
 
             <div className="rounded-2xl border-2 border-[#161616] bg-[#161616]/60 px-3.5 py-2.5 flex items-center gap-2.5 text-xs font-bold text-[#FFF8EF]">
               <ShieldCheck className="h-4 w-4 text-[#FFCC00] shrink-0" strokeWidth={2.5} />
-              <span>Layanan independen — tanpa password akun</span>
+              <span>Layanan independen, tanpa password akun</span>
             </div>
           </div>
         </div>

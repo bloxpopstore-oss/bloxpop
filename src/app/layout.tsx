@@ -26,11 +26,11 @@ export const metadata: Metadata = {
     locale: "id_ID",
     url: "/",
     siteName: "BLOXPOP",
-    title: "BLOXPOP — Top Up. Pop Off! | Top Up Robux & Game",
+    title: "BLOXPOP: Top Up. Pop Off! | Top Up Robux & Game",
     description:
       "Siap lanjut main? Cek pilihan top up Robux, Mobile Legends, Free Fire, PUBG Mobile, dan FC Mobile di BLOXPOP. Alur jelas, tanpa password akun, dan mudah dilacak.",
   },
-  title: "BLOXPOP — Top Up. Pop Off! | Top Up Robux & Game",
+  title: "BLOXPOP: Top Up. Pop Off! | Top Up Robux & Game",
   description:
     "Siap lanjut main? Cek pilihan top up Robux, Mobile Legends, Free Fire, PUBG Mobile, dan FC Mobile di BLOXPOP. Alur jelas, tanpa password akun, dan mudah dilacak.",
   keywords: [
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
   },
 };
 
-// Layout baca config dari DB — gunakan ISR 5 menit + revalidatePath saat admin simpan settings.
+// Layout membaca config dari DB dengan ISR 5 menit dan revalidatePath saat admin menyimpan pengaturan.
 export const revalidate = 300;
 
 export default async function RootLayout({

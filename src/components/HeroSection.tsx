@@ -37,7 +37,6 @@ export function HeroSection({ bannerUrl = "" }: { bannerUrl?: string }) {
 
         {/* 12-Column Asymmetric Comic Bento Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-          {/* === LEFT MAIN COMIC STAGE (lg:col-span-8) === */}
           <div className="lg:col-span-8 relative overflow-hidden rounded-3xl border-[3px] border-[#161616] shadow-[7px_7px_0_#161616] bp-halftone-blue flex flex-col justify-between p-5 sm:p-7">
             {/* Diagonal Red Comic Split on Top-Left */}
             <div
@@ -69,7 +68,6 @@ export function HeroSection({ bannerUrl = "" }: { bannerUrl?: string }) {
             </div>
 
             <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 items-center gap-6 my-auto">
-              {/* Text Side */}
               <div className="md:col-span-7">
                 <div className="inline-flex items-center gap-2 mb-3">
                   <span className="-rotate-2 rounded-xl border-[2.5px] border-[#161616] bg-[#FFCC00] px-3.5 py-1 text-[11px] sm:text-xs font-black tracking-wider uppercase text-[#161616] shadow-[3px_3px_0_#161616]">
@@ -130,7 +128,6 @@ export function HeroSection({ bannerUrl = "" }: { bannerUrl?: string }) {
             </div>
           </div>
 
-          {/* === RIGHT SINGLE UTILITY CARD: LACAK ORDER CEPAT (lg:col-span-4) === */}
           <div className="lg:col-span-4 rounded-3xl border-[3px] border-[#161616] bg-[#FFCC00] shadow-[6px_6px_0_#161616] p-5 sm:p-6 flex flex-col justify-between gap-5">
             <div>
               <div className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#161616] bg-[#FF3030] px-3 py-1 text-[11px] font-black uppercase tracking-wider text-white shadow-[2px_2px_0_#161616]">
@@ -159,7 +156,7 @@ export function HeroSection({ bannerUrl = "" }: { bannerUrl?: string }) {
                 className="bp-brutal-btn-red w-full rounded-xl px-4 py-2.5 text-sm font-black cursor-pointer flex items-center justify-center gap-2"
               >
                 <Search className="h-4 w-4" strokeWidth={2.5} />
-                <span>Cek Status Sekarang →</span>
+                <span>Cek Status Sekarang</span>
               </button>
             </form>
 

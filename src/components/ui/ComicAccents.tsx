@@ -244,7 +244,7 @@ export function BloxpopTrustBar({ className = "" }: { className?: string }) {
     {
       icon: ShieldCheck,
       title: "Pantau Status Order",
-      desc: "Setiap pesanan punya kode cek unik 8 karakter.",
+      desc: "Kirim Kode Cek ke Admin WA untuk mendapat Order ID pelacakan.",
     },
   ];
 

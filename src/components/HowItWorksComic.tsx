@@ -28,7 +28,7 @@ const COMIC_PANELS = [
     band: "bg-[#292932] text-[#FFCC00]",
     icon: Search,
     title: "Lacak Status Order",
-    desc: "Gunakan Order ID atau kode cek 8 karakter kapan saja.",
+    desc: "Kirim Kode Cek ke Admin WA untuk mendapat Order ID pelacakan.",
   },
 ];
 
@@ -40,7 +40,6 @@ export function HowItWorksComic() {
       aria-label="Cara Top Up di BLOXPOP"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7 sm:mb-9">
           <div>
             <div className="inline-flex items-center gap-2 mb-3">

@@ -126,7 +126,7 @@ export function HelpAndPaymentBento({
                     className="bp-brutal-btn-yellow w-full inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-black"
                   >
                     <MessageCircle className="h-4 w-4" strokeWidth={2.5} />
-                    <span>Tanya Admin via WhatsApp →</span>
+                    <span>Tanya Admin via WhatsApp</span>
                   </a>
                 ) : (
                   <Link
@@ -135,7 +135,7 @@ export function HelpAndPaymentBento({
                     className="bp-brutal-btn-yellow w-full inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-black"
                   >
                     <Search className="h-4 w-4" strokeWidth={2.5} />
-                    <span>Lacak Status Pesanan →</span>
+                    <span>Lacak Status Pesanan</span>
                   </Link>
                 )}
               </div>

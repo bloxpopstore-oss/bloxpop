@@ -45,15 +45,8 @@ export function GameCatalogGrid() {
       aria-label="Top Up Game Lainnya"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7 sm:mb-9">
           <div>
-            <div className="inline-flex items-center gap-2 mb-3">
-              <span className="bp-ribbon-red rounded-full px-3.5 py-1 text-[11px] font-black uppercase tracking-wider">
-                GAME LAINNYA
-              </span>
-              <ComicSparks className="h-5 w-5" />
-            </div>
             <div className="flex items-center gap-2.5">
               <div className="bp-ribbon-yellow inline-block rounded-xl px-4 py-1.5">
                 <h2 className="text-xl sm:text-3xl text-[#161616] font-black tracking-tight skew-x-[6deg]">
@@ -107,7 +100,7 @@ export function GameCatalogGrid() {
                     {game.name}
                   </h3>
                   <span className="mt-1.5 inline-block rounded-full border border-[#161616] bg-[#FFF0B3] px-2.5 py-0.5 text-[10px] font-black text-[#161616] group-hover:bg-[#FFCC00]">
-                    Top Up →
+                    Top Up
                   </span>
                 </div>
               </div>

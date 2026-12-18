@@ -8,7 +8,6 @@ export function GameComicBanner({ gameConfig }: { gameConfig: GameConfig }) {
       className="relative w-full max-w-full overflow-hidden border-b-[3px] border-[#161616]"
       aria-label={`Banner Top Up ${gameConfig.name}`}
     >
-      {/* === DESKTOP BANNER (>= md): Diagonal Red/Yellow Halftone + Starburst + Mascot + Title + Currency === */}
       <div className="hidden md:block relative overflow-hidden bg-[#FFF8EF] py-6 lg:py-7">
         {/* Diagonal Red Left & Yellow Right Halftone Halves */}
         <div
@@ -73,7 +72,6 @@ export function GameComicBanner({ gameConfig }: { gameConfig: GameConfig }) {
         </div>
       </div>
 
-      {/* === MOBILE BANNER (< md): Halftone Blue + Tilted Red/Yellow Title + Mascot === */}
       <div className="md:hidden relative overflow-hidden bp-halftone-blue px-4 pt-5 pb-7">
         {/* Bottom Red Diagonal Accent Strip */}
         <div

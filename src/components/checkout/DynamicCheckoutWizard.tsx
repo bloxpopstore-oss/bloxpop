@@ -251,7 +251,6 @@ export function DynamicCheckoutWizard({
 
   return (
     <>
-      {/* === 5-STEP CONNECTED COMIC STEPPER === */}
       <div className="mb-6 sm:mb-7" aria-label="Progres pemesanan">
         {/* Desktop Stepper (>= sm) */}
         <div className="hidden sm:flex items-center justify-center gap-2 max-w-4xl mx-auto">
@@ -333,7 +332,6 @@ export function DynamicCheckoutWizard({
         </div>
       </div>
 
-      {/* === 2-COLUMN DESKTOP GRID (Steps 1–4) OR CENTERED SUCCESS (Step 5) === */}
       <div
         className={cn(
           step === 5
@@ -348,7 +346,6 @@ export function DynamicCheckoutWizard({
             step !== 5 && "lg:col-span-8"
           )}
         >
-          {/* STEP 1: Package Selection */}
           {step === 1 && (
             <div>
               {/* Desktop Header Ribbon */}
@@ -448,7 +445,6 @@ export function DynamicCheckoutWizard({
             </div>
           )}
 
-          {/* STEP 2: Account & Buyer Data Form */}
           {step === 2 && (
             <form onSubmit={handleCreateOrder}>
               <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
@@ -674,7 +670,6 @@ export function DynamicCheckoutWizard({
             </form>
           )}
 
-          {/* STEP 3: Payment Details */}
           {step === 3 && createdOrder && (
             <Step3Payment
               order={createdOrder}
@@ -684,7 +679,6 @@ export function DynamicCheckoutWizard({
             />
           )}
 
-          {/* STEP 4: Upload Payment Proof */}
           {step === 4 && createdOrder && (
             <Step4UploadProof
               orderId={createdOrder.orderId}
@@ -697,15 +691,12 @@ export function DynamicCheckoutWizard({
             />
           )}
 
-          {/* STEP 5: Success Summary */}
           {step === 5 && createdOrder && <Step5Success order={createdOrder} adminWhatsapp={adminWhatsapp} />}
         </Card>
 
-        {/* === RIGHT STICKY SUMMARY PANEL (Desktop >= lg, Steps 1–4) === */}
         {step !== 5 && (
           <aside className="hidden lg:block lg:col-span-4 sticky top-24">
             <Card className="bp-brutal-card rounded-3xl p-5 text-[#161616]">
-              {/* Header */}
               <div className="flex items-center justify-between gap-2 mb-4">
                 <div className="bp-ribbon-red inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-black">
                   <Box className="h-4 w-4 shrink-0" strokeWidth={2.5} />
@@ -793,7 +784,6 @@ export function DynamicCheckoutWizard({
         )}
       </div>
 
-      {/* === MOBILE STICKY BOTTOM SUMMARY BAR (Step 1 only, < lg) === */}
       {step === 1 && (
         <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#FFCC00] border-t-[3px] border-[#161616] px-3 py-2.5">
           <div className="mx-auto max-w-xl rounded-2xl border-[2.5px] border-[#161616] bg-white px-3.5 py-2 flex items-center justify-between gap-3 shadow-[2px_2px_0_#161616]">

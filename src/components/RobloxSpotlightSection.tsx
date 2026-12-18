@@ -34,11 +34,7 @@ export function RobloxSpotlightSection({
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="rounded-3xl border-[3px] border-[#161616] bg-white shadow-[6px_6px_0_#161616] p-4 sm:p-6 lg:p-7">
-          {/* Top Bar */}
           <div className="flex flex-wrap items-center gap-2.5 mb-5 sm:mb-6">
-            <span className="bp-ribbon-red rounded-full px-3.5 py-1 text-[11px] font-black uppercase tracking-wider">
-              ROBLOX
-            </span>
             <div className="bp-ribbon-yellow inline-block rounded-xl px-4 py-1">
               <h2 className="text-lg sm:text-2xl font-black text-[#161616] skew-x-[6deg]">
                 Pilih Paket Robux

@@ -9,7 +9,7 @@ interface BloxpopLogoProps {
 }
 
 /**
- * BLOXPOP Brand Logo — uses original wordmark (960x325 transparent RGBA)
+ * BLOXPOP Brand Logo - uses original wordmark (960x325 transparent RGBA)
  * or square social avatar (512x512) without stretching, recoloring, or retyping.
  */
 export function BloxpopLogo({

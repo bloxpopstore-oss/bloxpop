@@ -1,7 +1,7 @@
 "use client";
 
-import { useMemo } from "react";
-import { Star, CheckCircle } from "lucide-react";
+import { useMemo, useState } from "react";
+import { Star, CheckCircle, Pause, Play } from "lucide-react";
 import { ComicSparks } from "@/components/ui/ComicAccents";
 
 export interface Testimonial {
@@ -23,7 +23,6 @@ function TestimonialCard({ item }: { item: Testimonial }) {
   return (
     <div className="w-[260px] sm:w-[340px] shrink-0 rounded-2xl bp-brutal-card-sm p-4 sm:p-5 transition-all duration-200 hover:border-[#164BCB] flex flex-col justify-between select-none">
       <div>
-        {/* Rating + Time */}
         <div className="flex items-center justify-between gap-2 mb-2.5">
           <div className="flex items-center gap-0.5 text-[#FFCC00]">
             {Array.from({ length: 5 }, (_, i) => (
@@ -37,13 +36,11 @@ function TestimonialCard({ item }: { item: Testimonial }) {
           )}
         </div>
 
-        {/* Quote */}
         <blockquote className="text-xs sm:text-sm text-[#161616] leading-relaxed italic line-clamp-3 font-medium">
           “{item.quote}”
         </blockquote>
       </div>
 
-      {/* Author Info */}
       <div className="mt-3.5 pt-3 border-t-2 border-[#161616]/15 flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5 truncate">
           <CheckCircle className="h-3.5 w-3.5 text-[#164BCB] shrink-0" />
@@ -56,7 +53,6 @@ function TestimonialCard({ item }: { item: Testimonial }) {
           </span>
         </div>
 
-        {/* Game Tag */}
         {badgeLabel && (
           <span className="shrink-0 text-[10px] font-black text-[#161616] rounded-full bg-[#FFCC00] px-2.5 py-0.5 border border-[#161616]">
             {badgeLabel}
@@ -68,6 +64,7 @@ function TestimonialCard({ item }: { item: Testimonial }) {
 }
 
 export function Testimonials({ items }: { items: Testimonial[] }) {
+  const [paused, setPaused] = useState(false);
   const validItems = useMemo(() => {
     return Array.isArray(items)
       ? items.filter((it) => it && (it.quote?.trim() || it.name?.trim()))
@@ -105,13 +102,24 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
           </div>
           <ComicSparks className="hidden sm:block" />
         </div>
-        <p className="mt-3 text-xs sm:text-sm font-medium text-[#4A4A57] max-w-xl mx-auto sm:mx-0">
-          Ulasan pelanggan yang dibagikan di BLOXPOP.
-        </p>
+        <div className="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <p className="text-xs sm:text-sm font-medium text-[#4A4A57] max-w-xl mx-auto sm:mx-0">
+            Ulasan pelanggan yang dibagikan di BLOXPOP.
+          </p>
+          <button
+            type="button"
+            onClick={() => setPaused((p) => !p)}
+            aria-pressed={paused}
+            className="self-center sm:self-auto inline-flex items-center gap-1.5 rounded-full border-2 border-[#161616] bg-white px-3.5 py-1.5 text-xs font-black text-[#161616] shadow-[2px_2px_0_#161616] hover:bg-[#FFCC00] transition-colors cursor-pointer"
+          >
+            {paused ? <Play className="h-3.5 w-3.5" aria-hidden="true" /> : <Pause className="h-3.5 w-3.5" aria-hidden="true" />}
+            <span>{paused ? "Putar ulasan" : "Jeda ulasan"}</span>
+          </button>
+        </div>
       </div>
 
       {/* Marquee Container strictly isolated with overflow-hidden and min-w-0 */}
-      <div className="relative w-full max-w-full min-w-0 overflow-hidden space-y-4">
+      <div data-paused={paused ? "true" : "false"} className="relative w-full max-w-full min-w-0 overflow-hidden space-y-4">
         {/* Left & Right Gradient Shadows */}
         <div className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-28 bg-gradient-to-r from-[#FFF8EF] to-transparent z-10" />
         <div className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-28 bg-gradient-to-l from-[#FFF8EF] to-transparent z-10" />
